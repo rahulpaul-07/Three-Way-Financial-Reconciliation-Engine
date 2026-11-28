@@ -16,6 +16,9 @@ qa_answers.json
 agent_traces.json
 .eval/
 
+# Document front end: rendered statements and recorded API responses
+.docai/
+
 data_amb/
 
 *.patch

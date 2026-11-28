@@ -1,0 +1,7 @@
+# The document front end (src/docai): a bank-statement PDF in, the engine's
+# bank rows out. sarvamai is the live Document AI client; fpdf2 renders the
+# synthetic test statements. The reconciliation engine and its tests need none
+# of this, and no test in tests/ imports either package.
+-r requirements-dev.txt
+sarvamai==0.1.50
+fpdf2==2.9.0

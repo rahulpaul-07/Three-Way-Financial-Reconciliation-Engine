@@ -1,0 +1,142 @@
+"""
+Command line for the document front end (src/docai).
+
+    python scripts/docai_cli.py probe           # render one statement; replay the saved response
+    python scripts/docai_cli.py probe --live    # make ONE paid Sarvam call (about Rs 1) and save it
+
+The probe is the first milestone: one English statement rendered from
+data/bank.csv, one Extract call in basic mode, the result printed as rows and
+the shape of the JSON printed as it came back.
+
+Without --live nothing is sent anywhere. With --live, the call is refused if a
+saved response already exists, so a second run cannot silently spend again or
+overwrite a recorded result; delete the file to record a new one. The statement
+is synthetic: Sarvam keeps uploads for 45 days, so only synthetic documents go.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+
+from docai.client import (  # noqa: E402
+    ExtractionError,
+    ExtractionResult,
+    SarvamExtractor,
+    load_api_key,
+)
+from docai.render import render_statement  # noqa: E402
+from docai.schema import ROW_FIELDS, statement_schema_json  # noqa: E402
+from matcher import load  # noqa: E402
+
+PROBE_LANGUAGE = "en-IN"
+_COLUMN_WIDTHS = {"serial": 3, "date": 10, "narration": 52, "ref_no": 13,
+                  "debit": 12, "credit": 12, "balance": 13}
+
+
+def shape(value: Any) -> str:
+    """A compact type-level picture of a JSON value; a list shows its first item."""
+    if isinstance(value, dict):
+        return "{" + ", ".join(f"{k}: {shape(v)}" for k, v in value.items()) + "}"
+    if isinstance(value, list):
+        return f"list[{len(value)}] of {shape(value[0])}" if value else "list[0]"
+    return "null" if value is None else type(value).__name__
+
+
+def _cell(value: Any) -> str:
+    return "<null>" if value is None else str(value)
+
+
+def print_rows(transactions: list[Any]) -> None:
+    print("  ".join(f.ljust(_COLUMN_WIDTHS[f]) for f in ROW_FIELDS))
+    for item in transactions:
+        row = item if isinstance(item, dict) else {}
+        print("  ".join(_cell(row.get(f)).ljust(_COLUMN_WIDTHS[f]) for f in ROW_FIELDS))
+
+
+def report(extraction: ExtractionResult, expected_rows: int) -> int:
+    result = extraction.result
+    print(f"\nJob {extraction.job_id}, pages billed: {extraction.pages}")
+    print(f"Opening balance: {_cell(result.get('opening_balance'))}   "
+          f"Closing balance: {_cell(result.get('closing_balance'))}\n")
+
+    transactions = result.get("transactions")
+    if not isinstance(transactions, list):
+        print(f"No transactions list in the result; result is {shape(result)}")
+        return 1
+    print_rows(transactions)
+
+    match = len(transactions) == expected_rows
+    print(f"\nRow count: {len(transactions)} extracted vs {expected_rows} in bank.csv"
+          f" -> {'MATCH' if match else 'MISMATCH'}")
+
+    print("\nShape of the JSON result:")
+    print(f"  top-level keys: {', '.join(extraction.raw)}")
+    print(f"  usage:       {json.dumps(extraction.raw.get('usage'))}")
+    print(f"  result:      {shape(result)}")
+    print(f"  annotations: {shape(extraction.annotations)}")
+    annotated = extraction.annotations.get("transactions")
+    first = annotated[0] if isinstance(annotated, list) and annotated else annotated
+    print("  annotations['transactions'][0]:")
+    print("    " + json.dumps(first, indent=2, ensure_ascii=False).replace("\n", "\n    "))
+    return 0 if match else 1
+
+
+def cmd_probe(args: argparse.Namespace) -> int:
+    bank = load(args.data)[3]
+    args.out.mkdir(parents=True, exist_ok=True)
+    pdf = args.out / "statement_en.pdf"
+    saved = args.out / "statement_en.response.json"
+
+    render_statement(bank, pdf)
+    print(f"Rendered {len(bank)} bank rows from {args.data / 'bank.csv'} to {pdf}")
+
+    if args.live:
+        if saved.exists():
+            print(f"{saved} already exists; refusing to spend again. "
+                  "Delete it to record a new response.", file=sys.stderr)
+            return 2
+        extractor = SarvamExtractor(load_api_key())
+        print(f"Calling Sarvam Document AI Extract ({PROBE_LANGUAGE}, basic mode) ...")
+        extraction = extractor.extract(pdf, PROBE_LANGUAGE, statement_schema_json())
+        saved.write_text(json.dumps(extraction.raw, indent=2, ensure_ascii=False),
+                         encoding="utf-8")
+        print(f"Saved the response to {saved}")
+    elif saved.exists():
+        extraction = ExtractionResult.from_raw(json.loads(saved.read_text(encoding="utf-8")))
+        print(f"Replaying the saved response {saved} (no API call)")
+    else:
+        print("No saved response yet. Run with --live to make one paid call.")
+        return 0
+    return report(extraction, expected_rows=len(bank))
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    probe = sub.add_parser("probe", help="render one statement and extract it once")
+    probe.add_argument("--data", type=Path, default=ROOT / "data",
+                       help="folder holding bank.csv (default: data)")
+    probe.add_argument("--out", type=Path, default=ROOT / ".docai" / "probe",
+                       help="where the PDF and the response go (default: .docai/probe)")
+    probe.add_argument("--live", action="store_true", help="make one paid Sarvam call")
+    probe.set_defaults(func=cmd_probe)
+
+    args = ap.parse_args()
+    try:
+        return args.func(args)
+    except ExtractionError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        if exc.details:
+            print(json.dumps(exc.details, indent=2, ensure_ascii=False), file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
