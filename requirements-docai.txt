@@ -1,7 +1,12 @@
 # The document front end (src/docai): a bank-statement PDF in, the engine's
-# bank rows out. sarvamai is the live Document AI client; fpdf2 renders the
-# synthetic test statements. The reconciliation engine and its tests need none
-# of this, and no test in tests/ imports either package.
+# bank rows out. sarvamai is the live Document AI client. The rest build the
+# synthetic test corpus: fpdf2 renders the statements (uharfbuzz shapes the Hindi
+# and Bengali text), pypdfium2 rasterises them, and Pillow degrades the raster.
+# The reconciliation engine and its tests need none of this, and no test in
+# tests/ imports any of these packages.
 -r requirements-dev.txt
 sarvamai==0.1.50
 fpdf2==2.9.0
+uharfbuzz==0.57.0
+pypdfium2==5.15.2
+pillow==13.0.0
