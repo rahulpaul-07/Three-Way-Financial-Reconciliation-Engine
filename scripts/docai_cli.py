@@ -6,6 +6,7 @@ Command line for the document front end (src/docai).
     python scripts/docai_cli.py validate [FILE] # validate a saved response; no network
     python scripts/docai_cli.py corpus          # build the 18-PDF test corpus; no network
     python scripts/docai_cli.py record          # PAID: send the corpus, after you type yes
+    python scripts/docai_cli.py eval            # score the recorded responses; no network
 
 The probe is the first milestone: one English statement rendered from
 data/bank.csv, one Extract call in basic mode, the result printed as rows and
@@ -28,6 +29,12 @@ sends nothing until you type yes. A document that already has a saved response i
 never sent again. The first failed or partial job stops the run and nothing is
 retried, because every submission is billed. It then prints a table of counts only;
 nothing is scored.
+
+eval scores the recorded responses against the answer keys, offline: field accuracy
+per language and condition with Wilson intervals, every mismatched cell, whether the
+validator found each statement's gap, the rows with a wrong cell that it accepted
+unflagged (the silent errors), and Sarvam's confidence on right and wrong cells. It
+prints the report and saves the same markdown to .docai/eval-report.md.
 
 Without --live nothing is sent anywhere. With --live, the call is refused if a
 saved response already exists, so a second run cannot silently spend again or
@@ -53,6 +60,8 @@ from docai.client import (  # noqa: E402
     load_api_key,
 )
 from docai.corpus import SEEDS, CorpusError, build_corpus  # noqa: E402
+from docai.evaluate import EvalError, evaluate  # noqa: E402
+from docai.evaluate_report import format_report  # noqa: E402
 from docai.record import (  # noqa: E402
     Item,
     RecordError,
@@ -267,6 +276,23 @@ def cmd_record(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_eval(args: argparse.Namespace) -> int:
+    # The report quotes extracted text; escape what the console cannot show.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")
+    report = format_report(evaluate(args.corpus, args.responses))
+    print(report)
+    try:
+        args.report.parent.mkdir(parents=True, exist_ok=True)
+        args.report.write_text(report, encoding="utf-8")
+    except OSError as exc:
+        print(f"error: cannot save the report to {args.report} ({type(exc).__name__})",
+              file=sys.stderr)
+        return 2
+    print(f"Saved the report to {args.report}")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -298,10 +324,20 @@ def main() -> int:
                         help="where the responses go (default: .docai/responses)")
     record.set_defaults(func=cmd_record)
 
+    score = sub.add_parser("eval", help="score the recorded responses against the keys, offline")
+    score.add_argument("--corpus", type=Path, default=ROOT / ".docai" / "corpus",
+                       help="the folder holding the answer keys (default: .docai/corpus)")
+    score.add_argument("--responses", type=Path, default=ROOT / ".docai" / "responses",
+                       help="the recorded responses (default: .docai/responses)")
+    score.add_argument("--report", type=Path, default=ROOT / ".docai" / "eval-report.md",
+                       help="where the markdown report is saved, replacing any earlier one "
+                            "(default: .docai/eval-report.md)")
+    score.set_defaults(func=cmd_eval)
+
     args = ap.parse_args()
     try:
         return args.func(args)
-    except (CorpusError, RecordError) as exc:
+    except (CorpusError, RecordError, EvalError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     except ExtractionError as exc:
