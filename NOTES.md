@@ -1107,3 +1107,43 @@ where the label is `missing_payment`. Nothing excuses it.
 code is newer than that run, which is why the re-score is stated separately.
 The ledger total (210 calls) includes smoke and preflight calls that are not
 part of the 180 in the run.
+
+### 2026-11-29 - fpdf2 2.9.0 writes a corrupted text layer for Devanagari and Bengali, so the statement corpus is image-only.
+
+The statement renderer (`src/docai/render.py`) draws Hindi and Bengali pages with
+the vendored Noto fonts (`src/docai/fonts/`, SIL OFL) and fpdf2's text shaping
+(`set_text_shaping(True)`, which needs `uharfbuzz`). With shaping on, the page
+looks right: conjuncts and vowel signs are in place, and `test_indic_text_is_shaped`
+fails if shaping is switched off. But the text layer that fpdf2 2.9.0 writes for
+those pages is wrong: words extracted from it carry stray control characters. English
+(Helvetica, no shaping) is unaffected.
+
+So no Hindi or Bengali PDF here can stand in for a "born-digital" statement. To keep
+the corpus honest, every page in it is rasterised (pypdfium2, 150 dpi, grayscale) and
+re-embedded as a single image with no text and no fonts. A "clean" document is that
+raster as it is; a "scanned" document is the same raster after seeded damage
+(`src/docai/degrade.py`). The only things that vary across the 18 files are the
+language and the damage. This was checked on the produced PDFs: one page, zero text
+characters, no `/Font`.
+
+Limits. This says nothing about how Sarvam reads a Devanagari or Bengali PDF that has
+a correct text layer, because the corpus has none. I did not test any fpdf2 version
+other than 2.9.0, so I do not know whether a newer one fixes the text layer.
+
+### 2026-11-29 - The milestone-1 English probe, kept as its own result and not as part of the corpus.
+
+Before the corpus there was one English statement with a real text layer (Helvetica,
+17 rows, opening 2,50,000.00, closing 3,94,428.34), sent through Sarvam Document AI
+Extract in a single call. The response is recorded verbatim in
+`tests_docai/fixtures/statement_en.response.json`, and the validator tests and the
+`validate` command run on it offline. The validator accepts all 17 rows (16 clean, 1
+flagged) and quarantines none. The one flag is a chain break at row 13 with a gap of
+7,227.29 (722,729 paise). It is not an extraction error: the statement really is
+missing a line there, planted by the generator, so the printed balance jumps by that
+amount.
+
+The corpus does not include this document. Its pages have a text layer and the
+corpus pages do not, so the two results cannot be compared like for like, and one
+document is one observation, not a rate. The English renderer still produces the
+same bytes as that probe (SHA-256 F7ABC090DF26C4828CD03700F9C4DC6E7A698BC81AF76CBB7F459A28D354759F),
+and a test pins that the English text layer holds every printed row.
