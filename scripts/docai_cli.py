@@ -5,6 +5,7 @@ Command line for the document front end (src/docai).
     python scripts/docai_cli.py probe --live    # make ONE paid Sarvam call (about Rs 1) and save it
     python scripts/docai_cli.py validate [FILE] # validate a saved response; no network
     python scripts/docai_cli.py corpus          # build the 18-PDF test corpus; no network
+    python scripts/docai_cli.py record          # PAID: send the corpus, after you type yes
 
 The probe is the first milestone: one English statement rendered from
 data/bank.csv, one Extract call in basic mode, the result printed as rows and
@@ -19,6 +20,14 @@ corpus runs the generator for each seed and writes, for every seed, language and
 condition, one image-only statement PDF and its answer key (default folder:
 .docai/corpus, which is gitignored). The same seeds always give the same files.
 It never calls the API.
+
+record sends each corpus PDF to Sarvam Extract (basic mode, language passed
+explicitly) and saves every response as received in .docai/responses, one file per
+document. It first prints the files, the expected pages and the expected cost, and
+sends nothing until you type yes. A document that already has a saved response is
+never sent again. The first failed or partial job stops the run and nothing is
+retried, because every submission is billed. It then prints a table of counts only;
+nothing is scored.
 
 Without --live nothing is sent anywhere. With --live, the call is refused if a
 saved response already exists, so a second run cannot silently spend again or
@@ -44,6 +53,16 @@ from docai.client import (  # noqa: E402
     load_api_key,
 )
 from docai.corpus import SEEDS, CorpusError, build_corpus  # noqa: E402
+from docai.record import (  # noqa: E402
+    Item,
+    RecordError,
+    format_plan,
+    format_stop,
+    format_table,
+    load_rows,
+    plan_record,
+    run_record,
+)
 from docai.render import render_statement  # noqa: E402
 from docai.schema import ROW_FIELDS, statement_schema_json  # noqa: E402
 from docai.validate import (  # noqa: E402
@@ -209,6 +228,45 @@ def cmd_corpus(args: argparse.Namespace) -> int:
     return 0
 
 
+def _confirmed() -> bool:
+    """True only for a typed 'yes'. A closed stdin or anything else cancels."""
+    try:
+        answer = input("\nType yes to send these files to Sarvam (this is billed): ")
+    except EOFError:
+        print()     # the prompt line was left open
+        return False
+    return answer.strip().lower() == "yes"
+
+
+def _announce(item: Item, number: int, total: int) -> None:
+    print(f"[{number}/{total}] sending {item.pdf.name} ({item.language}) ...", flush=True)
+
+
+def cmd_record(args: argparse.Namespace) -> int:
+    # A stop reason can echo server text; escape what the console cannot show.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")
+    plan = plan_record(args.corpus, args.out)
+    print(format_plan(plan, args.out))
+    stop = None
+    if not plan.pending:
+        print("\nNothing to send: every document already has a saved response.")
+    elif not _confirmed():
+        print("Nothing was sent.")
+        return 1
+    else:
+        # The key is read only now, after the yes, and is never printed or saved.
+        extractor = SarvamExtractor(load_api_key())
+        print()
+        stop = run_record(plan.pending, extractor, statement_schema_json(), on_send=_announce)
+    print()
+    print(format_table(load_rows(plan.items)))
+    if stop:
+        print(f"\n{format_stop(stop)}", file=sys.stderr)
+        return 2
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -233,10 +291,17 @@ def main() -> int:
                         help=f"generator seeds (default: {' '.join(map(str, SEEDS))})")
     corpus.set_defaults(func=cmd_corpus)
 
+    record = sub.add_parser("record", help="PAID: record Sarvam responses for the corpus")
+    record.add_argument("--corpus", type=Path, default=ROOT / ".docai" / "corpus",
+                        help="the folder the corpus command built (default: .docai/corpus)")
+    record.add_argument("--out", type=Path, default=ROOT / ".docai" / "responses",
+                        help="where the responses go (default: .docai/responses)")
+    record.set_defaults(func=cmd_record)
+
     args = ap.parse_args()
     try:
         return args.func(args)
-    except CorpusError as exc:
+    except (CorpusError, RecordError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     except ExtractionError as exc:
