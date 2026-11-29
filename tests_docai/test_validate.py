@@ -24,7 +24,9 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
+from docai.render import LOCALES, format_date  # noqa: E402
 from docai.validate import (  # noqa: E402
+    _MONTH_NAMES,
     Code,
     Rejected,
     StatementShapeError,
@@ -497,3 +499,98 @@ def test_dates_that_are_not_real_ddmmyyyy_are_rejected(text):
     with pytest.raises(Rejected) as err:
         parse_date(text)
     assert err.value.code is Code.BAD_DATE
+
+
+# Month-name dates, as the Hindi and Bengali statements print them. The expected
+# text comes from the renderer, not from the validator's own table.
+
+NAMED_LANGUAGES = ("hi", "bn")
+
+
+@pytest.mark.parametrize("language", NAMED_LANGUAGES)
+@pytest.mark.parametrize("month", range(1, 13))
+def test_every_month_is_read_exactly_as_the_renderer_prints_it(language, month):
+    day = date(2026, month, 12)
+    printed = format_date(day, LOCALES[language])
+    assert printed.split()[0] == "12" and printed.endswith(" 2026")      # the form under test
+    assert parse_date(printed) == day
+    assert parse_date(f"  {printed}\n") == day                             # cells are trimmed
+
+
+@pytest.mark.parametrize("language", NAMED_LANGUAGES)
+def test_the_last_day_of_every_month_is_read_and_the_day_after_is_not(language):
+    last_days = (31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
+    for month, last in enumerate(last_days, start=1):
+        name = LOCALES[language].months[month - 1]
+        assert parse_date(f"{last:02d} {name} 2026") == date(2026, month, last)
+        with pytest.raises(Rejected) as err:
+            parse_date(f"{last + 1:02d} {name} 2026")
+        assert err.value.code is Code.BAD_DATE
+
+
+def test_a_date_from_the_recorded_corpus_is_read():
+    assert parse_date("12 अगस्त 2026") == date(2026, 8, 12)           # seed 42, hi
+
+
+def test_leap_day_is_read_only_in_a_leap_year():
+    feb = LOCALES["hi"].months[1]
+    assert parse_date(f"29 {feb} 2028") == date(2028, 2, 29)
+    with pytest.raises(Rejected):
+        parse_date(f"29 {feb} 2026")
+
+
+def test_the_month_tables_are_the_renderers():
+    """The validator cannot import the renderer, so it keeps a copy of the names."""
+    named = {code for code, locale in LOCALES.items() if locale.months is not None}
+    assert named == set(_MONTH_NAMES)
+    for code in named:
+        assert _MONTH_NAMES[code] == LOCALES[code].months
+
+
+def test_no_month_name_is_shared_between_languages():
+    """The lookup is flat, which is only safe while no name means two months."""
+    names = [name for months in _MONTH_NAMES.values() for name in months]
+    assert len(names) == 24 and len(set(names)) == 24
+
+
+@pytest.mark.parametrize("text", [
+    "12 अगसत 2026",           # a misspelt Hindi month
+    "12 আগস্ট্ 2026",         # a stray virama on a Bengali month
+    "12 August 2026",         # an English month name
+    "12 अग 2026",             # a truncated month
+    "12 2026",                # no month
+    "12 अगस्त",               # no year
+    "12 अगस्त 26",            # a two-digit year
+    "1 अगस्त 2026",           # the renderer zero-pads the day
+    "12  अगस्त 2026",         # one space, not two
+    "12\tअगस्त 2026",         # a space, not a tab
+    "12-अगस्त-2026",
+    "अगस्त 12 2026",          # month first
+    "12 अगस्त, 2026",         # a comma
+    "12 अगस्त 2026 ई.",       # trailing text
+    "१२ अगस्त 2026",          # Devanagari digits
+    "১২ আগস্ট 2026",          # Bengali digits
+    "12 अगस्त २०२६",
+    "12 आगस्त 2026",          # a different vowel sign
+    "00 जनवरी 2026",
+    "31 जून 2026",            # June has 30 days
+    "30 फ़रवरी 2026",
+    "31 ফেব্রুয়ারি 2026",
+    "0 जनवरी 2026",
+    "00 जनवरी 0000",
+])
+def test_month_name_dates_that_are_not_exactly_the_printed_form_are_rejected(text):
+    with pytest.raises(Rejected) as err:
+        parse_date(text)
+    assert err.value.code is Code.BAD_DATE
+
+
+def test_a_month_name_date_passes_the_row_checks():
+    out = validated(cell(recorded(), 3, date="12 अगस्त 2026"))
+    assert not out.quarantined
+    assert out.accepted[2].row.value_date == date(2026, 8, 12)
+
+
+def test_a_misread_month_name_quarantines_the_row():
+    out = validated(cell(recorded(), 3, date="12 अगसत 2026"))
+    assert quarantined(out) == {3: [Code.BAD_DATE]}

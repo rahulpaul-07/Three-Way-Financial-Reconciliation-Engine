@@ -61,7 +61,23 @@ _ROW_ID_WIDTH = 6
 _AMOUNT = re.compile(
     r"(?P<whole>[0-9]+|[0-9]{1,2}(?:,[0-9]{2})*,[0-9]{3})(?:\.(?P<fraction>[0-9]+))?")
 _NEGATIVE_MARKS = ("-", "−", "(")
-_DATE = re.compile(r"[0-9]{2}/[0-9]{2}/[0-9]{4}")
+_DATE_NUMERIC = re.compile(r"[0-9]{2}/[0-9]{2}/[0-9]{4}")
+# DD <month name> YYYY as the Hindi and Bengali statements print it: a two-digit
+# ASCII day, one space, the month name, one space, a four-digit ASCII year.
+_DATE_NAMED = re.compile(r"(?P<day>[0-9]{2}) (?P<month>\S+) (?P<year>[0-9]{4})")
+# Copied from render.LOCALES, which cannot be imported here (it needs the PDF
+# library); a test fails if the two lists ever differ. The scripts do not
+# overlap, so one flat lookup is unambiguous. Matching is on exact code points:
+# a canonically equivalent spelling is refused, which quarantines the row
+# instead of guessing.
+_MONTH_NAMES: dict[str, tuple[str, ...]] = {
+    "hi": ("जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त",
+           "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"),
+    "bn": ("জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট",
+           "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"),
+}
+_MONTH_NUMBER = {name: number for names in _MONTH_NAMES.values()
+                 for number, name in enumerate(names, start=1)}
 _CURRENCY_PREFIX = re.compile(r"INR\s*")
 
 
@@ -185,15 +201,24 @@ def parse_amount(value: object) -> int:
 
 
 def parse_date(value: object) -> date:
-    """A DD/MM/YYYY cell to a date, or Rejected. Other layouts are refused until
-    a renderer produces them."""
+    """A printed date to a date, or Rejected. Two layouts are read: DD/MM/YYYY, and
+    DD <month name> YYYY with a Hindi or Bengali month name, as the renderer prints
+    them. Any other layout is refused until a renderer produces it."""
     if not isinstance(value, str):
         raise Rejected(Code.BAD_DATE, f"expected the date as printed text, got {_show(value)}")
     text = value.strip()
-    if not _DATE.fullmatch(text):
-        raise Rejected(Code.BAD_DATE, f"{_show(value)} is not DD/MM/YYYY")
+    if _DATE_NUMERIC.fullmatch(text):
+        try:
+            return datetime.strptime(text, "%d/%m/%Y").date()
+        except ValueError:
+            raise Rejected(Code.BAD_DATE,
+                           f"{_show(value)} is not a real calendar date") from None
+    named = _DATE_NAMED.fullmatch(text)
+    if named is None or named["month"] not in _MONTH_NUMBER:
+        raise Rejected(Code.BAD_DATE,
+                       f"{_show(value)} is not DD/MM/YYYY or DD <Hindi or Bengali month> YYYY")
     try:
-        return datetime.strptime(text, "%d/%m/%Y").date()
+        return date(int(named["year"]), _MONTH_NUMBER[named["month"]], int(named["day"]))
     except ValueError:
         raise Rejected(Code.BAD_DATE, f"{_show(value)} is not a real calendar date") from None
 
