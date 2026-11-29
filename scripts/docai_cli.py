@@ -4,6 +4,7 @@ Command line for the document front end (src/docai).
     python scripts/docai_cli.py probe           # render one statement; replay the saved response
     python scripts/docai_cli.py probe --live    # make ONE paid Sarvam call (about Rs 1) and save it
     python scripts/docai_cli.py validate [FILE] # validate a saved response; no network
+    python scripts/docai_cli.py corpus          # build the 18-PDF test corpus; no network
 
 The probe is the first milestone: one English statement rendered from
 data/bank.csv, one Extract call in basic mode, the result printed as rows and
@@ -13,6 +14,11 @@ validate runs the statement validator on a saved Extract response (default: the
 recorded probe in tests_docai/fixtures) and prints what it accepted, flagged and
 quarantined, with the reason for every row that is not clean. It never calls the
 API and never reads the key.
+
+corpus runs the generator for each seed and writes, for every seed, language and
+condition, one image-only statement PDF and its answer key (default folder:
+.docai/corpus, which is gitignored). The same seeds always give the same files.
+It never calls the API.
 
 Without --live nothing is sent anywhere. With --live, the call is refused if a
 saved response already exists, so a second run cannot silently spend again or
@@ -37,6 +43,7 @@ from docai.client import (  # noqa: E402
     SarvamExtractor,
     load_api_key,
 )
+from docai.corpus import SEEDS, CorpusError, build_corpus  # noqa: E402
 from docai.render import render_statement  # noqa: E402
 from docai.schema import ROW_FIELDS, statement_schema_json  # noqa: E402
 from docai.validate import (  # noqa: E402
@@ -44,6 +51,7 @@ from docai.validate import (  # noqa: E402
     ValidationResult,
     validate_statement,
 )
+from generate_data import Generator  # noqa: E402
 from matcher import load  # noqa: E402
 
 PROBE_LANGUAGE = "en-IN"
@@ -106,7 +114,7 @@ def cmd_probe(args: argparse.Namespace) -> int:
     pdf = args.out / "statement_en.pdf"
     saved = args.out / "statement_en.response.json"
 
-    render_statement(bank, pdf)
+    render_statement(bank, pdf, opening_paise=Generator.opening_balance_paise)
     print(f"Rendered {len(bank)} bank rows from {args.data / 'bank.csv'} to {pdf}")
 
     if args.live:
@@ -179,6 +187,28 @@ def cmd_validate(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_corpus(args: argparse.Namespace) -> int:
+    try:
+        documents = build_corpus(args.out, tuple(args.seeds))
+    except OSError as exc:
+        print(f"error: cannot write the corpus to {args.out} ({type(exc).__name__})",
+              file=sys.stderr)
+        return 2
+    print(f"Built {len(documents)} documents and their keys in {args.out}\n")
+    for doc in documents:
+        key = doc.key
+        gaps = ", ".join(str(g["serial"]) for g in key["gap_rows"]) or "none"
+        line = f"{doc.name + '.pdf':<26} {len(key['rows']):>3} rows, gap before serial {gaps}"
+        d = key["degradation"]
+        if d:
+            line += (f"\n{'':<26} rotation {d['rotation_deg']:+.2f} deg, "
+                     f"light drift {d['drift_strength']:.2f} dim at {d['drift_edge']}, "
+                     f"blur {d['blur_radius']:.2f} px, noise {d['noise_amplitude']} levels, "
+                     f"JPEG q{d['jpeg_quality']}")
+        print(line)
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -195,9 +225,20 @@ def main() -> int:
                           help="a saved response JSON (default: the recorded probe fixture)")
     validate.set_defaults(func=cmd_validate)
 
+    corpus = sub.add_parser("corpus", help="build the image-only test corpus, offline")
+    corpus.add_argument("--out", type=Path, default=ROOT / ".docai" / "corpus",
+                        help="where the PDFs, keys and generator batches go "
+                             "(default: .docai/corpus)")
+    corpus.add_argument("--seeds", type=int, nargs="+", default=list(SEEDS),
+                        help=f"generator seeds (default: {' '.join(map(str, SEEDS))})")
+    corpus.set_defaults(func=cmd_corpus)
+
     args = ap.parse_args()
     try:
         return args.func(args)
+    except CorpusError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
     except ExtractionError as exc:
         print(f"error: {exc}", file=sys.stderr)
         if exc.details:

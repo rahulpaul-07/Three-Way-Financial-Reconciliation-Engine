@@ -1,6 +1,6 @@
 """
-The `validate` subcommand of scripts/docai_cli.py, run as a real child process
-so the argument parsing, the default file and the output are all exercised.
+The `validate` and `corpus` subcommands of scripts/docai_cli.py, run as real child
+processes so the argument parsing, the defaults and the output are all exercised.
 """
 
 from __future__ import annotations
@@ -21,13 +21,17 @@ SCRIPT = ROOT / "scripts" / "docai_cli.py"
 FIXTURE = ROOT / "tests_docai" / "fixtures" / "statement_en.response.json"
 
 
-def run_validate(*args: str) -> subprocess.CompletedProcess[str]:
+def run_cli(command: str, *args: str) -> subprocess.CompletedProcess[str]:
     env = {k: v for k, v in os.environ.items() if k != "SARVAM_API_KEY"}
     # An ASCII console: the reasons must be escaped, not crash the report.
     env["PYTHONIOENCODING"] = "ascii"
-    return subprocess.run([sys.executable, str(SCRIPT), "validate", *args], env=env,
-                          capture_output=True, text=True, encoding="ascii", timeout=60,
+    return subprocess.run([sys.executable, str(SCRIPT), command, *args], env=env,
+                          capture_output=True, text=True, encoding="ascii", timeout=120,
                           check=False)
+
+
+def run_validate(*args: str) -> subprocess.CompletedProcess[str]:
+    return run_cli("validate", *args)
 
 
 def test_validate_summarises_the_default_and_a_given_response_offline(tmp_path):
@@ -61,3 +65,25 @@ def test_validate_summarises_the_default_and_a_given_response_offline(tmp_path):
                  "QUARANTINED row 8 (serial 8) MISREAD_BALANCE"):
         assert line in out.stdout
     assert "\\u0967" in out.stdout      # the hostile cell is shown escaped
+
+
+def test_corpus_builds_a_seed_offline_and_lists_every_file(tmp_path):
+    out = run_cli("corpus", "--out", str(tmp_path), "--seeds", "7")
+    assert out.returncode == 0, out.stderr
+    assert "Built 6 documents and their keys" in out.stdout
+    for language in ("en", "hi", "bn"):
+        assert f"seed7_{language}_clean.pdf" in out.stdout
+        assert f"seed7_{language}_scanned.pdf" in out.stdout
+        assert (tmp_path / f"seed7_{language}_scanned.pdf").stat().st_size > 0
+        assert (tmp_path / f"seed7_{language}_clean.key.json").is_file()
+    assert "15 rows, gap before serial 1" in out.stdout
+    assert "JPEG q" in out.stdout and "blur" in out.stdout   # the damage is reported
+
+
+def test_corpus_reports_an_unwritable_folder_without_a_traceback(tmp_path):
+    blocked = tmp_path / "not-a-folder"
+    blocked.write_text("x", encoding="utf-8")        # a file where the folder should be
+    out = run_cli("corpus", "--out", str(blocked), "--seeds", "7")
+    assert out.returncode == 2
+    assert "error: cannot write the corpus to" in out.stderr
+    assert "Traceback" not in out.stderr
