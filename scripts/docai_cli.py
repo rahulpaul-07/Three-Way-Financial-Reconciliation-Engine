@@ -3,10 +3,16 @@ Command line for the document front end (src/docai).
 
     python scripts/docai_cli.py probe           # render one statement; replay the saved response
     python scripts/docai_cli.py probe --live    # make ONE paid Sarvam call (about Rs 1) and save it
+    python scripts/docai_cli.py validate [FILE] # validate a saved response; no network
 
 The probe is the first milestone: one English statement rendered from
 data/bank.csv, one Extract call in basic mode, the result printed as rows and
 the shape of the JSON printed as it came back.
+
+validate runs the statement validator on a saved Extract response (default: the
+recorded probe in tests_docai/fixtures) and prints what it accepted, flagged and
+quarantined, with the reason for every row that is not clean. It never calls the
+API and never reads the key.
 
 Without --live nothing is sent anywhere. With --live, the call is refused if a
 saved response already exists, so a second run cannot silently spend again or
@@ -33,9 +39,15 @@ from docai.client import (  # noqa: E402
 )
 from docai.render import render_statement  # noqa: E402
 from docai.schema import ROW_FIELDS, statement_schema_json  # noqa: E402
+from docai.validate import (  # noqa: E402
+    StatementShapeError,
+    ValidationResult,
+    validate_statement,
+)
 from matcher import load  # noqa: E402
 
 PROBE_LANGUAGE = "en-IN"
+DEFAULT_RESPONSE = ROOT / "tests_docai" / "fixtures" / "statement_en.response.json"
 _COLUMN_WIDTHS = {"serial": 3, "date": 10, "narration": 52, "ref_no": 13,
                   "debit": 12, "credit": 12, "balance": 13}
 
@@ -117,6 +129,56 @@ def cmd_probe(args: argparse.Namespace) -> int:
     return report(extraction, expected_rows=len(bank))
 
 
+def print_validation(out: ValidationResult) -> None:
+    print(f"extracted   {out.extracted}")
+    print(f"accepted    {len(out.accepted)}  "
+          f"(clean {len(out.accepted) - len(out.flagged)}, flagged {len(out.flagged)})")
+    print(f"quarantined {len(out.quarantined)}")
+    print(f"statement problems: {len(out.problems)}")
+    balanced = len(out.accepted) + len(out.quarantined) == out.extracted
+    print(f"accepted + quarantined == extracted: {'yes' if balanced else 'NO'}")
+
+    lines: list[str] = []
+    for row in out.flagged:
+        for flag in row.flags:
+            gap = "" if flag.gap_paise is None else f" gap_paise={flag.gap_paise}"
+            lines.append(f"FLAGGED     row {row.index} ({row.row.bank_txn_id}, "
+                         f"serial {row.serial}) {flag.code.value}{gap}\n            {flag.message}")
+    for held in out.quarantined:
+        for reason in held.reasons:
+            lines.append(f"QUARANTINED row {held.index} (serial {held.serial}) "
+                         f"{reason.code.value}: {reason.message}")
+    for problem in out.problems:
+        lines.append(f"PROBLEM     {problem.code.value}: {problem.message}")
+    if lines:
+        print()
+        print("\n".join(lines))
+
+
+def cmd_validate(args: argparse.Namespace) -> int:
+    # Reasons can echo a hostile cell; on a console that cannot show it, escape
+    # it rather than crash while reporting.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")
+    try:
+        raw = json.loads(args.response.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:   # ValueError covers bad JSON and bad UTF-8
+        print(f"error: cannot read {args.response.name} ({type(exc).__name__})", file=sys.stderr)
+        return 2
+    if not isinstance(raw, dict):
+        print(f"error: {args.response.name} is not an Extract response", file=sys.stderr)
+        return 2
+    extraction = ExtractionResult.from_raw(raw)
+    try:
+        out = validate_statement(extraction.result)
+    except StatementShapeError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    print(f"Validating {args.response} (no API call)\n")
+    print_validation(out)
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -127,6 +189,11 @@ def main() -> int:
                        help="where the PDF and the response go (default: .docai/probe)")
     probe.add_argument("--live", action="store_true", help="make one paid Sarvam call")
     probe.set_defaults(func=cmd_probe)
+
+    validate = sub.add_parser("validate", help="validate a saved Extract response, offline")
+    validate.add_argument("response", nargs="?", type=Path, default=DEFAULT_RESPONSE,
+                          help="a saved response JSON (default: the recorded probe fixture)")
+    validate.set_defaults(func=cmd_validate)
 
     args = ap.parse_args()
     try:
