@@ -1,11 +1,15 @@
 """
 The `validate` and `corpus` subcommands of scripts/docai_cli.py, run as real child
-processes so the argument parsing, the defaults and the output are all exercised.
+processes so the argument parsing, the defaults and the output are all exercised. Where
+eval looks by default depends on what is on disk, so that choice is also tested in
+process, against temporary folders.
 """
 
 from __future__ import annotations
 
+import argparse
 import copy
+import importlib.util
 import json
 import os
 import subprocess
@@ -119,6 +123,7 @@ def test_eval_scores_a_recorded_run_offline_and_saves_the_same_report(tmp_path):
     assert saved.startswith("# Extraction scored against the answer keys")
     # The console shows the saved report, with what an ASCII console cannot print escaped.
     assert saved.rstrip("\n").encode("ascii", "backslashreplace").decode("ascii") in out.stdout
+    assert b"\r" not in report.read_bytes()             # LF, so every platform writes the same file
 
 
 def test_eval_without_a_corpus_or_responses_is_a_clean_error(tmp_path):
@@ -144,3 +149,65 @@ def test_eval_reports_an_unwritable_report_path_without_a_traceback(tmp_path):
     assert "error: cannot save the report to" in out.stderr
     assert "Traceback" not in out.stderr
     assert "# Extraction scored against the answer keys" in out.stdout   # still shown
+
+
+@pytest.fixture(scope="module")
+def cli():
+    spec = importlib.util.spec_from_file_location("docai_cli_under_test", SCRIPT)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def eval_args(**flags: Path) -> argparse.Namespace:
+    return argparse.Namespace(**{"corpus": None, "responses": None, "report": None, **flags})
+
+
+def test_eval_defaults_to_the_local_run_when_it_has_recorded_responses(cli, tmp_path):
+    local, committed = tmp_path / "docai", tmp_path / "results"
+    (local / "responses").mkdir(parents=True)
+    assert cli.eval_paths(eval_args(), local, committed) == cli.EvalPaths(
+        local / "corpus", local / "responses", local / "eval-report.md", committed=False)
+
+
+def test_eval_defaults_to_the_committed_results_when_there_is_nothing_to_score_locally(
+        cli, tmp_path):
+    local, committed = tmp_path / "docai", tmp_path / "results"
+    expected = cli.EvalPaths(committed / "keys", committed / "responses",
+                             committed / "eval-report.md", committed=True)
+    assert cli.eval_paths(eval_args(), local, committed) == expected    # no .docai at all
+    # probe and corpus create .docai too; a clone that ran either still has nothing to score.
+    (local / "probe").mkdir(parents=True)
+    (local / "corpus").mkdir()
+    assert cli.eval_paths(eval_args(), local, committed) == expected
+
+
+def test_a_flag_wins_over_either_default(cli, tmp_path):
+    local, committed = tmp_path / "docai", tmp_path / "results"
+    mine, report = tmp_path / "mine", tmp_path / "mine" / "report.md"
+    one = cli.eval_paths(eval_args(corpus=mine), local, committed)
+    assert (one.corpus, one.responses, one.committed) == (mine, committed / "responses", True)
+    every = cli.eval_paths(eval_args(corpus=mine, responses=mine, report=report), local, committed)
+    assert every == cli.EvalPaths(mine, mine, report, committed=False)  # nothing committed is read
+    (local / "responses").mkdir(parents=True)
+    got = cli.eval_paths(eval_args(report=report), local, committed)
+    assert got == cli.EvalPaths(local / "corpus", local / "responses", report, committed=False)
+
+
+def test_eval_without_a_local_run_scores_and_rewrites_the_committed_results(
+        cli, tmp_path, monkeypatch, capsys):
+    committed = tmp_path / "results"
+    key = make_key("seed1_en_clean")
+    write_document(committed / "keys", committed / "responses", key, damaged(key))
+    monkeypatch.setattr(cli, "LOCAL_DIR", tmp_path / "no-local-run")
+    monkeypatch.setattr(cli, "COMMITTED_DIR", committed)
+
+    assert cli.cmd_eval(eval_args()) == 0
+    shown = capsys.readouterr().out
+    assert "scoring the committed results in results/docai." in shown
+    assert "Cells matching the key: 24 of 24." in shown
+    saved = (committed / "eval-report.md").read_bytes()
+    assert saved.startswith(b"# Extraction scored against the answer keys")
+    assert b"\r" not in saved
+    assert not (tmp_path / "no-local-run").exists()     # the fallback never creates .docai

@@ -34,7 +34,10 @@ eval scores the recorded responses against the answer keys, offline: field accur
 per language and condition with Wilson intervals, every mismatched cell, whether the
 validator found each statement's gap, the rows with a wrong cell that it accepted
 unflagged (the silent errors), and Sarvam's confidence on right and wrong cells. It
-prints the report and saves the same markdown to .docai/eval-report.md.
+prints the report and saves the same markdown to .docai/eval-report.md. Without
+recorded responses in .docai (a fresh clone) it scores the results committed in
+results/docai instead and rewrites results/docai/eval-report.md, which comes out
+unchanged unless the scoring code changed.
 
 Without --live nothing is sent anywhere. With --live, the call is refused if a
 saved response already exists, so a second run cannot silently spend again or
@@ -48,7 +51,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
@@ -83,6 +86,8 @@ from generate_data import Generator  # noqa: E402
 from matcher import load  # noqa: E402
 
 PROBE_LANGUAGE = "en-IN"
+LOCAL_DIR = ROOT / ".docai"                     # a local run: gitignored, never committed
+COMMITTED_DIR = ROOT / "results" / "docai"      # the recorded run, committed with its report
 DEFAULT_RESPONSE = ROOT / "tests_docai" / "fixtures" / "statement_en.response.json"
 _COLUMN_WIDTHS = {"serial": 3, "date": 10, "narration": 52, "ref_no": 13,
                   "debit": 12, "credit": 12, "balance": 13}
@@ -276,20 +281,49 @@ def cmd_record(args: argparse.Namespace) -> int:
     return 0
 
 
+class EvalPaths(NamedTuple):
+    corpus: Path
+    responses: Path
+    report: Path
+    committed: bool     # the inputs are the committed results, not a local run
+
+
+def eval_paths(args: argparse.Namespace, local: Path, committed: Path) -> EvalPaths:
+    """Where eval reads and writes. A flag always wins. Otherwise a local run is scored, and
+    when .docai holds no recorded responses (a fresh clone) the committed results are.
+
+    The test is on .docai/responses, not on .docai, because probe and corpus create .docai
+    too: after either, a clone has the folder but nothing to score.
+    """
+    use_committed = not (local / "responses").is_dir()
+    base = committed if use_committed else local
+    keys = "keys" if use_committed else "corpus"
+    return EvalPaths(
+        corpus=args.corpus or base / keys,
+        responses=args.responses or base / "responses",
+        report=args.report or base / "eval-report.md",
+        committed=use_committed and (args.corpus is None or args.responses is None),
+    )
+
+
 def cmd_eval(args: argparse.Namespace) -> int:
     # The report quotes extracted text; escape what the console cannot show.
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(errors="backslashreplace")
-    report = format_report(evaluate(args.corpus, args.responses))
+    paths = eval_paths(args, LOCAL_DIR, COMMITTED_DIR)
+    if paths.committed:
+        print("No recorded responses in .docai: scoring the committed results in results/docai.\n")
+    report = format_report(evaluate(paths.corpus, paths.responses))
     print(report)
     try:
-        args.report.parent.mkdir(parents=True, exist_ok=True)
-        args.report.write_text(report, encoding="utf-8")
+        paths.report.parent.mkdir(parents=True, exist_ok=True)
+        # LF on every platform, so the report is the same bytes wherever it is regenerated.
+        paths.report.write_text(report, encoding="utf-8", newline="\n")
     except OSError as exc:
-        print(f"error: cannot save the report to {args.report} ({type(exc).__name__})",
+        print(f"error: cannot save the report to {paths.report} ({type(exc).__name__})",
               file=sys.stderr)
         return 2
-    print(f"Saved the report to {args.report}")
+    print(f"Saved the report to {paths.report}")
     return 0
 
 
@@ -325,13 +359,17 @@ def main() -> int:
     record.set_defaults(func=cmd_record)
 
     score = sub.add_parser("eval", help="score the recorded responses against the keys, offline")
-    score.add_argument("--corpus", type=Path, default=ROOT / ".docai" / "corpus",
-                       help="the folder holding the answer keys (default: .docai/corpus)")
-    score.add_argument("--responses", type=Path, default=ROOT / ".docai" / "responses",
-                       help="the recorded responses (default: .docai/responses)")
-    score.add_argument("--report", type=Path, default=ROOT / ".docai" / "eval-report.md",
+    # The defaults depend on what is on disk, so they are worked out in eval_paths.
+    score.add_argument("--corpus", type=Path, default=None,
+                       help="the folder holding the answer keys (default: .docai/corpus; "
+                            "results/docai/keys when .docai has no recorded responses)")
+    score.add_argument("--responses", type=Path, default=None,
+                       help="the recorded responses (default: .docai/responses; "
+                            "results/docai/responses when .docai has none)")
+    score.add_argument("--report", type=Path, default=None,
                        help="where the markdown report is saved, replacing any earlier one "
-                            "(default: .docai/eval-report.md)")
+                            "(default: .docai/eval-report.md; results/docai/eval-report.md "
+                            "when .docai has no recorded responses)")
     score.set_defaults(func=cmd_eval)
 
     args = ap.parse_args()

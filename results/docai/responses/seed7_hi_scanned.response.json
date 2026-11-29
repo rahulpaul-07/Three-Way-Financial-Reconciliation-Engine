@@ -1,0 +1,2060 @@
+{
+  "type": "extract",
+  "job_id": "01a22657-79e9-7bdc-b283-d7aaf888ecb2",
+  "status": "completed",
+  "usage": {
+    "pages_total": 1,
+    "pages_processed": 1,
+    "pages_succeeded": 1,
+    "pages_failed": 0,
+    "pages_discarded": 0
+  },
+  "result": {
+    "opening_balance": "INR 2,50,000.00",
+    "closing_balance": "INR 3,88,273.86",
+    "transactions": [
+      {
+        "serial": "1",
+        "date": "12 अगस्त 2026",
+        "narration": "NEFT CR-UTIB0000789-RAZORPAY SOFTWARE PVT LTD-RZP654378941",
+        "ref_no": "RZP654378941",
+        "debit": null,
+        "credit": "10,859.46",
+        "balance": "2,81,923.39"
+      },
+      {
+        "serial": "2",
+        "date": "13 अगस्त 2026",
+        "narration": "NEFT CR-HDFC0000123-RAZORPAY SOFTWARE PVT LTD-RZP004857373",
+        "ref_no": "RZP004857373",
+        "debit": null,
+        "credit": "7,030.43",
+        "balance": "2,88,953.82"
+      },
+      {
+        "serial": "3",
+        "date": "14 अगस्त 2026",
+        "narration": "NEFT-RZP807154374-RAZORPAY SOFTWARE PRIVATE LIMITED",
+        "ref_no": "RZP807154374",
+        "debit": null,
+        "credit": "7,193.24",
+        "balance": "2,96,147.06"
+      },
+      {
+        "serial": "4",
+        "date": "15 अगस्त 2026",
+        "narration": "IMPS/RZP676067303/RAZORPAY/SETTLEMENT",
+        "ref_no": "RZP676067303",
+        "debit": null,
+        "credit": "2,750.00",
+        "balance": "2,98,897.06"
+      },
+      {
+        "serial": "5",
+        "date": "16 अगस्त 2026",
+        "narration": "NEFT CR RAZORPAY SOFTWA RZP90211",
+        "ref_no": null,
+        "debit": null,
+        "credit": "2,750.00",
+        "balance": "3,01,647.06"
+      },
+      {
+        "serial": "6",
+        "date": "17 अगस्त 2026",
+        "narration": "NEFT CR-ICIC0000456-RAZORPAY SOFTWARE PVT LTD-RZP626434801",
+        "ref_no": "RZP626434801",
+        "debit": null,
+        "credit": "10,057.74",
+        "balance": "3,11,704.80"
+      },
+      {
+        "serial": "7",
+        "date": "17 अगस्त 2026",
+        "narration": "ACH C- RAZORPAY SOFT PVT LTD-RZP063390769-COLLECT",
+        "ref_no": null,
+        "debit": null,
+        "credit": "18,680.33",
+        "balance": "3,30,385.13"
+      },
+      {
+        "serial": "8",
+        "date": "17 अगस्त 2026",
+        "narration": "IMPS/RZP275890817/RAZORPAY/SETTLEMENT",
+        "ref_no": "RZP275890817",
+        "debit": null,
+        "credit": "13,922.00",
+        "balance": "3,44,307.13"
+      },
+      {
+        "serial": "9",
+        "date": "18 अगस्त 2026",
+        "narration": "TRF FROM RAZORPAY SOFTWARE PVT LTD",
+        "ref_no": null,
+        "debit": null,
+        "credit": "15,163.46",
+        "balance": "3,59,470.59"
+      },
+      {
+        "serial": "10",
+        "date": "19 अगस्त 2026",
+        "narration": "NEFT-RZP361284755-RAZORPAY SOFTWARE PRIVATE LIMITED",
+        "ref_no": "RZP361284755",
+        "debit": null,
+        "credit": "18,075.92",
+        "balance": "3,77,546.51"
+      },
+      {
+        "serial": "11",
+        "date": "20 अगस्त 2026",
+        "narration": "NEFT-RZP314645141-RAZORPAY SOFTWARE PRIVATE LIMITED",
+        "ref_no": "RZP314645141",
+        "debit": null,
+        "credit": "12,826.43",
+        "balance": "3,90,372.94"
+      },
+      {
+        "serial": "12",
+        "date": "21 अगस्त 2026",
+        "narration": "IMPS/RZP062499114/RAZORPAY/SETTLEMENT",
+        "ref_no": "RZP062499114",
+        "debit": null,
+        "credit": "2,518.92",
+        "balance": "3,92,891.86"
+      },
+      {
+        "serial": "13",
+        "date": "24 अगस्त 2026",
+        "narration": "NEFT CR-ICIC0000456-RAZORPAY SOFTWARE PVT LTD-RZP825777222",
+        "ref_no": "RZP825777222",
+        "debit": null,
+        "credit": "1,950.50",
+        "balance": "3,94,842.36"
+      },
+      {
+        "serial": "14",
+        "date": "07 सितंबर 2026",
+        "narration": "NEFT-RZP224122910-RAZORPAY SOFTWARE PRIVATE LIMITED",
+        "ref_no": "RZP224122910",
+        "debit": "5,629.00",
+        "credit": null,
+        "balance": "3,89,213.36"
+      },
+      {
+        "serial": "15",
+        "date": "14 सितंबर 2026",
+        "narration": "NEFT CR-ICIC0000456-RAZORPAY SOFTWARE PVT LTD-RZP225614008",
+        "ref_no": "RZP225614008",
+        "debit": "939.50",
+        "credit": null,
+        "balance": "3,88,273.86"
+      }
+    ]
+  },
+  "annotations": {
+    "opening_balance": {
+      "confidence": 1,
+      "normalized_value": {
+        "amount": 250000,
+        "currency": "INR"
+      },
+      "sources": [
+        {
+          "page_num": 1,
+          "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+          "filename": "seed7_hi_scanned.pdf",
+          "region_norm": [
+            0.00039338654503990895,
+            0.009504431909750203,
+            0.33214367160775365,
+            0.1376188557614827
+          ]
+        }
+      ]
+    },
+    "closing_balance": {
+      "confidence": 1,
+      "normalized_value": {
+        "amount": 388273.86,
+        "currency": "INR"
+      },
+      "sources": [
+        {
+          "page_num": 1,
+          "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+          "filename": "seed7_hi_scanned.pdf",
+          "bbox_norm": [
+            0.08266818700114024,
+            0.5713134568896051,
+            0.15906499429874574,
+            0.5858178887993554
+          ],
+          "region_norm": [
+            0.029207525655644242,
+            0.5614786462530218,
+            0.16634549600912202,
+            0.594041095890411
+          ]
+        }
+      ]
+    },
+    "transactions": [
+      {
+        "serial": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.05701254275940707,
+                0.17002417405318293,
+                0.06100342075256556,
+                0.18130539887187752
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "date": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "narration": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "ref_no": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.5376282782212086,
+                0.17566478646253023,
+                0.6003420752565565,
+                0.18694601128122482
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "debit": {
+          "confidence": 0,
+          "sources": []
+        },
+        "credit": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.80672748004561,
+                0.1788879935535858,
+                0.8472063854047891,
+                0.19016921837228043
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "balance": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.9161915621436716,
+                0.18049959709911362,
+                0.9652223489167617,
+                0.1917808219178082
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "serial": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.056442417331812995,
+                0.19580983078162773,
+                0.06157354618015964,
+                0.20789685737308622
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "date": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.08665906499429875,
+                0.19661563255439163,
+                0.14424173318129987,
+                0.20789685737308622
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "narration": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.16704675028506272,
+                0.19742143432715553,
+                0.47605473204104903,
+                0.2127316680096696
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "ref_no": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.5347776510832383,
+                0.20225624496373892,
+                0.6014823261117446,
+                0.21434327155519742
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "debit": {
+          "confidence": 0,
+          "sources": []
+        },
+        "credit": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.8112884834663626,
+                0.2054794520547945,
+                0.8472063854047891,
+                0.21676067687348913
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "balance": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.9161915621436716,
+                0.20709105560032232,
+                0.9646522234891676,
+                0.21837228041901693
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "serial": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.055872291904218926,
+                0.22159548751007252,
+                0.06157354618015964,
+                0.233682514101531
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "date": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.08608893956670467,
+                0.22240128928283642,
+                0.14424173318129987,
+                0.23529411764705882
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "narration": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.16647662485746864,
+                0.22320709105560033,
+                0.43671607753705816,
+                0.23771152296535053
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "ref_no": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.5376282782212086,
+                0.22804190169218372,
+                0.6014823261117446,
+                0.23932312651087834
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "debit": {
+          "confidence": 0,
+          "sources": []
+        },
+        "credit": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.8112884834663626,
+                0.23126510878323933,
+                0.8466362599771949,
+                0.24254633360193392
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "balance": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.9156214367160775,
+                0.2328767123287671,
+                0.9646522234891676,
+                0.24415793714746173
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "serial": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.05530216647662486,
+                0.24899274778404512,
+                0.06157354618015964,
+                0.2594681708299758
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "date": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.08095781071835804,
+                0.2465753424657534,
+                0.14424173318129987,
+                0.2618855761482675
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "narration": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.1619156214367161,
+                0.24415793714746173,
+                0.37058152793614596,
+                0.26430298146655923
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "ref_no": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.5324971493728621,
+                0.24899274778404512,
+                0.6014823261117446,
+                0.26672038678485094
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "debit": {
+          "confidence": 0,
+          "sources": []
+        },
+        "credit": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.8107183580387686,
+                0.257856567284448,
+                0.8472063854047891,
+                0.26994359387590655
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "balance": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.9156214367160775,
+                0.25302175664786464,
+                0.9692132269099202,
+                0.2715551974214343
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "serial": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.055872291904218926,
+                0.273972602739726,
+                0.06100342075256556,
+                0.2860596293311845
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "date": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.08551881413911061,
+                0.2747784045124899,
+                0.14424173318129987,
+                0.2868654311039484
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "narration": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.1636259977194983,
+                0.273972602739726,
+                0.3369441277080958,
+                0.2892828364222401
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "ref_no": {
+          "confidence": 0,
+          "sources": []
+        },
+        "debit": {
+          "confidence": 0,
+          "sources": []
+        },
+        "credit": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.8101482326111744,
+                0.28364222401289285,
+                0.8466362599771949,
+                0.29492344883158744
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "balance": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.9156214367160775,
+                0.2852538275584206,
+                0.9646522234891676,
+                0.29653505237711525
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "serial": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "date": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "narration": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "ref_no": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "debit": {
+          "confidence": 0,
+          "sources": []
+        },
+        "credit": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "balance": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "serial": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.055872291904218926,
+                0.32634971796937956,
+                0.06100342075256556,
+                0.33763094278807415
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "date": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "narration": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "ref_no": {
+          "confidence": 0,
+          "sources": []
+        },
+        "debit": {
+          "confidence": 0,
+          "sources": []
+        },
+        "credit": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.8055872291904219,
+                0.33601933924254634,
+                0.8460661345496009,
+                0.34730056406124094
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "balance": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.9156214367160775,
+                0.33763094278807415,
+                0.9640820980615735,
+                0.34891216760676874
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "serial": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.05530216647662486,
+                0.35374697824335216,
+                0.06100342075256556,
+                0.36502820306204675
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "date": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.08494868871151653,
+                0.35374697824335216,
+                0.14367160775370583,
+                0.36583400483481066
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "narration": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.16590649942987457,
+                0.354552780016116,
+                0.37001140250855186,
+                0.3698630136986301
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "ref_no": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.5364880273660205,
+                0.35938759065269943,
+                0.6003420752565565,
+                0.3714746172441579
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "debit": {
+          "confidence": 0,
+          "sources": []
+        },
+        "credit": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.8055872291904219,
+                0.36261079774375504,
+                0.8460661345496009,
+                0.37389202256244963
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "balance": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.9150513112884835,
+                0.36422240128928285,
+                0.9640820980615735,
+                0.37550362610797744
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "serial": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.05530216647662486,
+                0.37953263497179696,
+                0.06100342075256556,
+                0.39081385979049155
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "date": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.08551881413911061,
+                0.37953263497179696,
+                0.14367160775370583,
+                0.39242546333601935
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "narration": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.1653363740022805,
+                0.38033843674456086,
+                0.3500570125427594,
+                0.39403706688154716
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "ref_no": {
+          "confidence": 0,
+          "sources": []
+        },
+        "debit": {
+          "confidence": 0,
+          "sources": []
+        },
+        "credit": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.8055872291904219,
+                0.38839645447219984,
+                0.8460661345496009,
+                0.40048348106365833
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "balance": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.9150513112884835,
+                0.39000805801772764,
+                0.9640820980615735,
+                0.40209508460918614
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "serial": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.052451539338654506,
+                0.43190975020145045,
+                0.06157354618015964,
+                0.44319097502014504
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "date": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.08209806157354618,
+                0.43190975020145045,
+                0.14310148232611175,
+                0.44480257856567285
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "narration": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.16590649942987457,
+                0.43271555197421435,
+                0.43557582668187,
+                0.44721998388396456
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "ref_no": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.5364880273660205,
+                0.4375503626107977,
+                0.5986316989737742,
+                0.44883158742949236
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "debit": {
+          "confidence": 0,
+          "sources": []
+        },
+        "credit": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.8050171037628279,
+                0.44077356970185333,
+                0.8454960091220068,
+                0.4528605962933118
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "balance": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.9150513112884835,
+                0.44238517324738114,
+                0.9680729760547321,
+                0.45688960515713134
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "serial": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "date": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "narration": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "ref_no": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "debit": {
+          "confidence": 0,
+          "sources": []
+        },
+        "credit": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "balance": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "serial": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "date": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "narration": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "ref_no": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "debit": {
+          "confidence": 0,
+          "sources": []
+        },
+        "credit": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "balance": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "serial": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.052451539338654506,
+                0.48348106365834004,
+                0.06271379703534778,
+                0.49637389202256244
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "date": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "narration": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "ref_no": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.5359179019384265,
+                0.48992747784045126,
+                0.5992018244013683,
+                0.5020145044319098
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "debit": {
+          "confidence": 0,
+          "sources": []
+        },
+        "credit": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.8101482326111744,
+                0.4939564867042707,
+                0.8454960091220068,
+                0.5044319097502015
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "balance": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.9144811858608894,
+                0.49476228847703463,
+                0.9635119726339795,
+                0.5060435132957293
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "serial": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "date": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "narration": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "ref_no": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "debit": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "credit": {
+          "confidence": 0,
+          "sources": []
+        },
+        "balance": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "serial": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.052451539338654506,
+                0.5358581788879936,
+                0.06271379703534778,
+                0.547945205479452
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "date": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.07924743443557583,
+                0.5318291700241741,
+                0.14424173318129987,
+                0.5487510072522159
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "narration": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.16476624857468644,
+                0.5374697824335214,
+                0.467502850627138,
+                0.5527800161160354
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "ref_no": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.5353477765108324,
+                0.5423045930701047,
+                0.5997719498289624,
+                0.5543916196615633
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "debit": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.7223489167616876,
+                0.5447219983883964,
+                0.7537058152793614,
+                0.5560032232070911
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        },
+        "credit": {
+          "confidence": 0,
+          "sources": []
+        },
+        "balance": {
+          "confidence": 1,
+          "sources": [
+            {
+              "page_num": 1,
+              "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+              "filename": "seed7_hi_scanned.pdf",
+              "bbox_norm": [
+                0.9139110604332953,
+                0.5471394037066881,
+                0.9629418472063854,
+                0.5584206285253828
+              ],
+              "region_norm": [
+                0.020826681870011403,
+                0.1327921031426269,
+                0.9786031927023945,
+                0.5714786462530218
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "version": 1,
+  "source_map": {
+    "01a22657-79e9-7e85-b05d-5b365f2f7d36:1": {
+      "document_id": "01a22657-79e9-7e85-b05d-5b365f2f7d36",
+      "filename": "seed7_hi_scanned.pdf"
+    }
+  },
+  "documents": [
+    {
+      "filename": "seed7_hi_scanned.pdf",
+      "page_count": 1,
+      "status": "completed",
+      "partial": false,
+      "failed_pages": [],
+      "language": "hi-IN"
+    }
+  ],
+  "mode": {
+    "requested": "basic",
+    "ran": "basic"
+  }
+}
