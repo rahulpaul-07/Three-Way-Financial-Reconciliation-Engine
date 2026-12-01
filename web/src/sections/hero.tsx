@@ -4,11 +4,11 @@ import { useEffect, useMemo, useState } from "react";
 import type { Meta, Run, Txn } from "@/lib/types";
 import { cn, pct, rupees } from "@/lib/utils";
 import { ButtonLink } from "@/components/ui/button";
+import { Gauge } from "@/components/ui/gauge";
+import { Seal } from "@/components/ui/seal";
 import { Skeleton } from "@/components/ui/panel";
 import { TickMark } from "@/components/ui/tick-mark";
 import { BorderBeam } from "@/components/ui/border-beam";
-import { FlickeringGrid } from "@/components/ui/flickering-grid";
-import { FloatingShapes } from "@/components/ui/section";
 import { REPO } from "./links";
 
 // The settlement the hero reconciles. Real rows from datasets/01-reference,
@@ -41,35 +41,31 @@ function pickExample(run: Run | null) {
 export function Hero({ reference, meta }: { reference: Run | null; meta: Meta | null }) {
   const example = useMemo(() => pickExample(reference), [reference]);
   return (
-    <section id="top" data-accent="0" className="relative overflow-hidden border-b-8 border-double border-tick">
-      <div aria-hidden className="pattern-layer pattern-mesh" />
-      <div aria-hidden className="pattern-layer pattern-stripes" />
-      <span aria-hidden className="bg-word font-display left-[-1rem] top-10 text-[clamp(9rem,30vw,22rem)]">TIED</span>
-      <FloatingShapes seed={0} count={10} />
-      <LedgerBackdrop />
-      <div className="relative z-10 mx-auto grid max-w-page gap-12 px-5 pb-16 pt-12 sm:px-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-14 lg:pb-24 lg:pt-20">
+    <section id="top" className="hero-ground relative overflow-hidden">
+      <div aria-hidden className="grain pointer-events-none absolute inset-0" />
+      <div className="relative z-10 mx-auto grid max-w-page gap-14 px-5 pb-20 pt-28 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-12 lg:pb-28 lg:pt-36">
         <div className="max-w-2xl">
           <a href="#evidence"
-            className="group mb-7 inline-flex -rotate-2 items-center gap-2 rounded-full border-4 border-pencil bg-sheet px-4 py-2 text-sm font-bold shadow-hard-sm transition-transform hover:rotate-0 hover:scale-105">
-            <span className="shiny-text">
-              {meta ? `${meta.tests} tests · ${meta.headline.detection} unseen defects caught` : "Three-way payment reconciliation"}
-            </span>
-            <ArrowRight size={13} aria-hidden className="text-graphite transition-transform group-hover:translate-x-0.5" />
+            className="group mb-8 inline-flex items-center gap-2 rounded-full border border-rule bg-forest-deep/50 px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-accent">
+            {meta ? `${meta.tests} tests · ${meta.headline.detection} unseen defects caught` : "Three-way payment reconciliation"}
+            <ArrowRight size={14} aria-hidden className="text-graphite transition-transform group-hover:translate-x-0.5" />
           </a>
-          <h1 className="ts-mega text-hero text-balance font-black uppercase">
-            Three systems record every sale. <span className="gradient-text">They never agree.</span>
+          <h1 className="text-balance text-hero leading-[1.02]">
+            Three systems record every sale. <em className="text-accent-text">They never agree.</em>
           </h1>
-          <p className="mt-10 max-w-prose text-lg leading-relaxed text-ink sm:text-xl">
+          <p className="mt-8 max-w-prose text-lg leading-relaxed text-graphite sm:text-xl">
             The merchant's ledger has the order amount. The payment gateway has it less its fee.
             The bank has one netted credit a day or two later, covering dozens of orders, with no line items.
             This engine reconciles all three, explains every difference it can, and hands the rest to a person with a reason attached.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href="#workbench" variant="ink" className="shimmer animate-pulse-glow">Open the workbench <ArrowRight size={18} strokeWidth={3} aria-hidden /></ButtonLink>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <ButtonLink href="#workbench" variant="ink">Open the workbench <ArrowRight size={18} aria-hidden /></ButtonLink>
             <ButtonLink href={REPO}>Read the source</ButtonLink>
           </div>
-          <dl className="mt-12 grid max-w-lg grid-cols-3 gap-x-4 border-t-4 border-dashed border-magenta pt-6 text-sm">
-            <Fact term="resolved on the reference batch" value={meta ? pct(meta.headline.resolution_rate) : undefined} />
+          <dl className="mt-12 flex flex-wrap items-center gap-x-10 gap-y-6 border-t border-rule pt-8">
+            {meta
+              ? <Gauge value={meta.headline.resolution_rate} display={pct(meta.headline.resolution_rate)} label="resolved on the reference batch" />
+              : <Skeleton className="h-[104px] w-48" />}
             <Fact term="agreement with the answer key" value={meta ? pct(meta.headline.accuracy, 0) : undefined} />
             <Fact term="unseen defects caught" value={meta?.headline.detection} />
           </dl>
@@ -79,23 +75,6 @@ export function Hero({ reference, meta }: { reference: Run | null; meta: Meta | 
         </div>
       </div>
     </section>
-  );
-}
-
-/**
- * One cool light source above the fold and a flickering grid beneath it,
- * fading out before the content below. The grid stops when scrolled away.
- */
-function LedgerBackdrop() {
-  const mask = "radial-gradient(ellipse 75% 65% at 50% 25%, #000 25%, transparent 72%)";
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div className="absolute left-1/2 top-[-18rem] h-[34rem] w-[64rem] max-w-[160%] -translate-x-1/2 rounded-full opacity-60 dark:opacity-100"
-        style={{ background: "radial-gradient(closest-side, rgb(var(--magenta) / 0.3), rgb(var(--violet) / 0.12) 55%, transparent)" }} />
-      <div className="absolute inset-0" style={{ maskImage: mask, WebkitMaskImage: mask }}>
-        <FlickeringGrid />
-      </div>
-    </div>
   );
 }
 
@@ -115,8 +94,8 @@ function useIntro(ms: number) {
 function Fact({ term, value }: { term: string; value?: string }) {
   return (
     <div>
-      <dd className="num ts-2 font-display text-3xl text-ink sm:text-4xl">{value ?? <Skeleton className="h-7 w-14" />}</dd>
-      <dt className="mt-2 text-xs font-bold uppercase leading-snug tracking-wide text-tick">{term}</dt>
+      <dd className="num font-serif text-4xl text-ink sm:text-5xl">{value ?? <Skeleton className="h-9 w-16" />}</dd>
+      <dt className="mt-2 max-w-[9rem] text-xs font-medium uppercase leading-snug tracking-wide text-graphite">{term}</dt>
     </div>
   );
 }
@@ -130,11 +109,12 @@ function ReconcileSheet({ settlement, lines, bank }: NonNullable<ReturnType<type
   const intro = useIntro(7500);
 
   return (
-    <figure data-accent="1">
-      <div className="relative overflow-hidden rounded-3xl border-4 border-pencil bg-sheet shadow-hard-lg md:rotate-1">
+    <figure className="relative">
+      {ties && <Seal text="Ties to the paisa" size={92} className="absolute -top-20 right-3 z-10 hidden lg:block" />}
+      <div className="surface relative overflow-hidden shadow-lift">
         {intro && <BorderBeam size={160} duration={3.5} />}
         <div className="scroll-x">
-          <table className="w-full border-collapse whitespace-nowrap text-[0.8rem] sm:min-w-[33rem] sm:text-sm">
+          <table className="w-full border-collapse whitespace-nowrap text-[0.8rem] sm:min-w-[31rem] sm:text-sm">
             <caption className="sr-only">
               One settlement reconciled across the merchant ledger, the gateway report and the bank statement
             </caption>
@@ -164,7 +144,7 @@ function ReconcileSheet({ settlement, lines, bank }: NonNullable<ReturnType<type
                       {later && <sup className="ml-0.5 text-settled" title={l.label.replace(/_/g, " ")}>†</sup>}
                     </td>
                     {i === 0 && (
-                      <td rowSpan={lines.length} className="relative w-[7.5rem] border-l border-rule/70 pr-3 align-middle sm:w-[12rem] sm:pr-4">
+                      <td rowSpan={lines.length} className="relative w-[7.5rem] border-l border-rule/70 pr-3 align-middle sm:w-[10.5rem] sm:pr-4">
                         <Brace rows={lines.length} delay={reduce ? 0 : tieAt - 0.3} />
                         <div className="ml-5 whitespace-normal text-right sm:ml-6">
                           <div className="whitespace-nowrap text-xs text-graphite">{bank?.value_date ?? settlement.payout_date}</div>
@@ -197,7 +177,7 @@ function ReconcileSheet({ settlement, lines, bank }: NonNullable<ReturnType<type
           </table>
         </div>
       </div>
-      <figcaption className="mt-3 max-w-prose text-sm text-graphite">
+      <figcaption className="mt-4 max-w-prose text-sm text-graphite">
         Settlement <span className="font-mono text-[0.8rem]">{settlement.settlement_id}</span> from the reference batch.
         The bank line names no orders; the engine proves which {lines.length} it pays for by the settlement reference and an exact tie.
         {lines.some((l) => l.label !== "clean" && l.label !== "rounding_noise") &&

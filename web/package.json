@@ -7,12 +7,12 @@
     "dev": "vite",
     "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
-    "typecheck": "tsc -b --noEmit"
+    "typecheck": "tsc -b --noEmit",
+    "check:contrast": "node scripts/check-contrast.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.3.0",
-    "@fontsource-variable/outfit": "5.3.0",
-    "@fontsource/bungee": "5.3.0",
+    "@fontsource-variable/fraunces": "5.3.0",
     "@fontsource/geist-mono": "^5.3.0",
     "clsx": "^2.1.1",
     "d3-sankey": "^0.12.3",

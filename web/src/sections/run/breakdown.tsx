@@ -2,7 +2,8 @@ import { useMemo } from "react";
 import type { Run, Severity } from "@/lib/types";
 import { cn, human, pct } from "@/lib/utils";
 import { Panel } from "@/components/ui/panel";
-import { SEVERITY_BG, SEVERITY_NAME, SEVERITY_TEXT } from "@/components/ui/severity";
+import { Donut } from "@/components/ui/donut";
+import { SEVERITY_BG, SEVERITY_NAME, SEVERITY_TEXT, SEVERITY_VAR } from "@/components/ui/severity";
 
 const TIER: Record<string, string> = { "0": "Self-consistency", "1": "Exact key join", "2": "Deterministic inference" };
 
@@ -23,7 +24,10 @@ export function Breakdown({ run }: { run: Run }) {
 
   return (
     <Panel title="How each record was settled">
-      <p className="text-sm text-graphite">Resolved by the strongest method that could, then everything left.</p>
+      <Donut caption="records" total={s.entities}
+        segments={(Object.keys(SEVERITY_NAME) as Severity[]).map((k) => (
+          { key: k, label: SEVERITY_NAME[k], n: s.by_severity[k] ?? 0, color: SEVERITY_VAR[k] }))} />
+      <p className="mt-6 text-sm text-graphite">Resolved by the strongest method that could, then everything left.</p>
       <div className="mt-3 flex h-3 w-full overflow-hidden rounded-sm" role="img"
         aria-label={segments.map((g) => `${g.label} ${g.n}`).join(", ")}>
         {segments.map((g) => (
