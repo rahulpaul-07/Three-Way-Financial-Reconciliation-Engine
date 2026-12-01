@@ -650,10 +650,15 @@ by step, and a tab to run it live), and the principles.
 The motion is adapted from [Magic UI](https://magicui.design) (Animated Beam,
 Border Beam, Blur Fade, Animated List, Bento Grid) and the tab pattern from
 [21st.dev](https://21st.dev)'s Animated Tabs, ported to Tailwind 3 and
-framer-motion. The visual style is a dark maximalist theme (a purple-black
-background with five accent colours; Outfit, DM Sans and Bungee type). Status
-colours keep one meaning each: cyan matched, lime explained, yellow needs
-review, red a break. Magenta, orange and violet are decoration only. Each animation carries
+framer-motion. The visual style is forest green, sand and one purple in a
+60 / 30 / 10 split: forest is the page, sand is the cards and two light bands,
+and purple marks only the primary action, the active place and the key figure
+(Fraunces and DM Sans type). Cards re-point the text and status tokens, and
+`npm run check:contrast` checks every colour pair the design uses against WCAG.
+Status colours keep one meaning each: teal matched, green explained, amber needs
+review, red a break. The headline gauge, the settlement donut and the "ties to
+the paisa" seal are drawn from the engine's own figures; the seal appears only
+when the sample settlement really ties. Each animation carries
 meaning: beams show a record's direction of travel, the border beam runs only
 while the engine is working on a request, the trace replays in the order the
 agent made its calls. All of it stops under `prefers-reduced-motion`, and the
