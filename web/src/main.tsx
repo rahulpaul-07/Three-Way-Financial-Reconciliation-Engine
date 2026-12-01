@@ -1,8 +1,8 @@
 import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
-import "@fontsource-variable/outfit";
+import "@fontsource-variable/fraunces/wght.css";
+import "@fontsource-variable/fraunces/wght-italic.css";
 import "@fontsource-variable/dm-sans";
-import "@fontsource/bungee/400.css";
 import "@fontsource/geist-mono/400.css";
 import "./index.css";
 import App from "./App";

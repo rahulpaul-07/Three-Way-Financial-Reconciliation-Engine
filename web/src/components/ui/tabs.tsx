@@ -40,7 +40,7 @@ export function Tabs<T extends string>({ items, value, onChange, label, variant 
   return (
     <div role="tablist" aria-label={label}
       className={cn("scroll-x relative flex max-w-full",
-        pill ? "w-fit gap-1 rounded-full border-4 border-tick bg-sheet/80 p-1" : "gap-1 border-b-4 border-dashed border-magenta",
+        pill ? "w-fit gap-1 rounded-full border border-rule bg-sheet p-1" : "gap-1 border-b border-rule",
         className)}>
       {items.map((t, i) => {
         const active = t.value === value;
@@ -49,20 +49,20 @@ export function Tabs<T extends string>({ items, value, onChange, label, variant 
             role="tab" id={`${base}-tab-${t.value}`} aria-selected={active}
             aria-controls={`${base}-panel-${t.value}`} tabIndex={active ? 0 : -1}
             onClick={() => onChange(t.value)} onKeyDown={(e) => onKey(e, i)}
-            className={cn("relative shrink-0 whitespace-nowrap text-sm font-bold uppercase tracking-wide transition-colors",
+            className={cn("relative shrink-0 whitespace-nowrap text-sm font-medium transition-colors",
               pill ? "rounded-full px-4 py-2" : "px-3 pb-3 pt-2",
-              active ? (pill ? "text-paper" : "text-pencil") : "text-graphite hover:text-ink")}>
+              active ? (pill ? "text-white" : "text-ink") : "text-graphite hover:text-ink")}>
             {active && (
               <motion.span layoutId={`${base}-indicator`} aria-hidden
                 transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 500, damping: 40 }}
                 className={cn("absolute",
-                  pill ? "inset-0 rounded-full bg-pencil shadow-[3px_3px_0_rgb(var(--magenta))]" : "inset-x-1 -bottom-1 h-1.5 rounded-full bg-gradient-to-r from-magenta via-tick to-pencil")} />
+                  pill ? "inset-0 rounded-full bg-accent-strong" : "inset-x-1 -bottom-px h-0.5 rounded-full bg-accent")} />
             )}
             <span className="relative z-10 inline-flex items-center gap-2">
               {t.label}
               {t.count != null && (
-                <span className={cn("num rounded px-1.5 text-xs",
-                  active ? (pill ? "bg-paper/20" : "bg-pencil/20 text-pencil") : "bg-violet/40")}>{t.count}</span>
+                <span className={cn("num rounded-full px-1.5 text-xs",
+                  active && pill ? "bg-white/20" : "bg-rule/60")}>{t.count}</span>
               )}
             </span>
           </button>

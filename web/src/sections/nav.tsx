@@ -7,7 +7,7 @@ import { REPO } from "./links";
 
 const STATUS: Record<EngineState, { text: string; dot: string; title: string }> = {
   checking: { text: "Checking engine", dot: "bg-graphite animate-pulse", title: "Looking for the live engine" },
-  live: { text: "Engine live", dot: "bg-tick shadow-[0_0_10px_rgb(var(--tick))]", title: "Runs, uploads and generated batches use the live engine" },
+  live: { text: "Engine live", dot: "bg-tick", title: "Runs, uploads and generated batches use the live engine" },
   waking: { text: "Engine starting", dot: "bg-pencil animate-pulse", title: "The free-tier instance sleeps when idle and takes 30 to 60 seconds to start. Recorded runs work meanwhile." },
   offline: { text: "Recorded data", dot: "bg-graphite", title: "The live engine is unreachable, so the page shows recorded runs" },
 };
@@ -31,7 +31,7 @@ function useActiveSection(ids: string[]) {
     let frame = 0;
     const check = () => {
       frame = 0;
-      const line = 120; // a little below the 56px header
+      const line = 120; // a little below the floating header
       let current: string | null = null;
       for (const id of ids) {
         const el = document.getElementById(id);
@@ -54,56 +54,58 @@ function useActiveSection(ids: string[]) {
 
 const IDS = LINKS.map((l) => l.id);
 
+/** A floating pill: brand, section links, engine status, source. */
 export function NavBar({ engine }: { engine: Engine }) {
-  // How far down the ledger you are, drawn as a rule under the header.
+  // How far down the page you are, drawn along the pill's lower edge.
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.3 });
   const active = useActiveSection(IDS);
   const s = STATUS[engine.state];
   const seconds = Math.round(engine.waitedMs / 1000);
   return (
-    <header className="sticky top-0 z-50 border-b-4 border-magenta bg-paper/90 backdrop-blur"
-      style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}>
-      <nav className="mx-auto flex h-14 max-w-page items-center gap-6 px-5 sm:px-8" aria-label="Main">
-        <a href="#top" className="group flex items-center gap-2 font-serif text-[1.05rem] font-black uppercase tracking-tight">
-          <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden className="transition-transform duration-300 group-hover:rotate-[360deg]">
-            <rect width="32" height="32" rx="16" className="fill-magenta" />
-            <path d="M8 17l5 5 11-12" className="stroke-paper" strokeWidth="3.2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          <span className="hidden sm:inline">Three-way reconciliation</span>
-          <span className="sm:hidden">Recon</span>
-        </a>
-        <div className="ml-auto hidden items-center gap-1 text-sm lg:flex">
-          {LINKS.map((l) => (
-            <a key={l.id} href={`#${l.id}`} aria-current={active === l.id ? "location" : undefined}
-              className={cn("relative rounded-full px-3 py-2 text-xs font-black uppercase tracking-widest transition-all hover:-rotate-2 hover:scale-105",
-                active === l.id ? "text-pencil" : "text-graphite hover:text-tick")}>
-              {l.label}
-              {active === l.id && (
-                <motion.span layoutId="nav-active" aria-hidden
-                  className="absolute inset-x-2.5 -bottom-[0.9rem] h-1.5 rounded-full bg-gradient-to-r from-magenta via-tick to-pencil"
-                  transition={{ type: "spring", stiffness: 500, damping: 40 }} />
-              )}
-            </a>
-          ))}
-        </div>
-        <span title={s.title} aria-live="polite"
-          className="ml-auto flex items-center gap-2 rounded-full border-4 border-dashed border-violet px-3 py-1 text-xs font-bold text-graphite lg:ml-2">
-          <span className={cn("h-2 w-2 rounded-full", s.dot)} aria-hidden />
-          {s.text}
-          {engine.state === "waking" && seconds > 2 && <span className="num">{seconds}s</span>}
-          {engine.state === "offline" && (
-            <button onClick={engine.retry} className="underline underline-offset-2 hover:text-ink">
-              Try again
-            </button>
-          )}
-        </span>
-        <a href={REPO} className="rounded-full border-4 border-pencil p-1.5 text-pencil transition-transform hover:rotate-12 hover:scale-110 hover:bg-pencil hover:text-paper" aria-label="Source on GitHub">
-          <Github size={18} strokeWidth={2.5} />
-        </a>
-      </nav>
-      <motion.div aria-hidden style={{ scaleX: progress }}
-        className="h-1.5 origin-left bg-gradient-to-r from-magenta via-tick to-pencil" />
+    // The negative margin lets the hero's gradient run up behind the floating pill.
+    <header className="sticky top-0 z-50 -mb-[4.5rem] px-3 pt-3 sm:px-6" style={{ paddingTop: "max(0.75rem, env(safe-area-inset-top, 0px))" }}>
+      <div className="relative mx-auto max-w-page overflow-hidden rounded-full border border-rule bg-forest/85 shadow-lift backdrop-blur-md">
+        <nav className="flex h-14 items-center gap-3 pl-4 pr-2 sm:gap-5 sm:pl-5" aria-label="Main">
+          <a href="#top" className="flex shrink-0 items-center gap-2.5 font-serif text-[1.05rem] font-medium tracking-tight">
+            <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden>
+              <circle cx="16" cy="16" r="16" className="fill-sand" />
+              <path d="M8.5 17l5 5 10-11.5" className="stroke-forest" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span className="hidden sm:inline">Three-way reconciliation</span>
+            <span className="sm:hidden">Recon</span>
+          </a>
+          <div className="ml-auto hidden items-center gap-0.5 text-sm lg:flex">
+            {LINKS.map((l) => (
+              <a key={l.id} href={`#${l.id}`} aria-current={active === l.id ? "location" : undefined}
+                className={cn("relative rounded-full px-3.5 py-2 font-medium transition-colors",
+                  active === l.id ? "text-white" : "text-graphite hover:text-ink")}>
+                {active === l.id && (
+                  <motion.span layoutId="nav-active" aria-hidden className="absolute inset-0 rounded-full bg-accent-strong"
+                    transition={{ type: "spring", stiffness: 500, damping: 40 }} />
+                )}
+                <span className="relative">{l.label}</span>
+              </a>
+            ))}
+          </div>
+          <span title={s.title} aria-live="polite"
+            className="ml-auto flex items-center gap-2 whitespace-nowrap rounded-full border border-rule px-3 py-1.5 text-xs font-medium text-graphite lg:ml-2">
+            <span className={cn("h-2 w-2 shrink-0 rounded-full", s.dot)} aria-hidden />
+            <span className="sr-only sm:not-sr-only">{s.text}</span>
+            {engine.state === "waking" && seconds > 2 && <span className="num">{seconds}s</span>}
+            {engine.state === "offline" && (
+              <button onClick={engine.retry} className="underline underline-offset-2 hover:text-ink">
+                Try again
+              </button>
+            )}
+          </span>
+          <a href={REPO} aria-label="Source on GitHub"
+            className="rounded-full p-2.5 text-graphite transition-colors hover:bg-ink/10 hover:text-ink">
+            <Github size={18} />
+          </a>
+        </nav>
+        <motion.div aria-hidden style={{ scaleX: progress }} className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-accent" />
+      </div>
     </header>
   );
 }

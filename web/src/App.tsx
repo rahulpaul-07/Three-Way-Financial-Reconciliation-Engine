@@ -55,7 +55,7 @@ export default function App() {
 /** Holds the anchor and roughly the height while a lazy section loads. */
 function SectionPlaceholder({ id }: { id: string }) {
   return (
-    <section id={id} className="border-b border-rule">
+    <section id={id} className="border-t border-rule">
       <div className="mx-auto max-w-page px-5 py-20 sm:px-8 lg:py-28">
         <Skeleton className="h-[40rem] w-full" />
       </div>

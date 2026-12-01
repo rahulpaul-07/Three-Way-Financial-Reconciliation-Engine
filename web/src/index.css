@@ -2,41 +2,77 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Forest, sand and one purple, in the proportion 60 / 30 / 10.
+
+   The page ground is forest (60%). Cards and the two light bands are sand
+   (30%). Purple (10%) is for the one action in view, the active place, and
+   the key figure. Nothing else is purple.
+
+   Text and status colours are tokens, not literals, and a sand surface
+   re-points them (`.on-sand`), so a component written once reads correctly on
+   either ground and every pair is checked by `npm run check:contrast`.
+   Status colours keep one meaning each: teal matched, green explained, amber
+   needs review, red a break. */
 :root {
-  /* Maximalism / Dopamine. One dark theme: a cosmic purple-black void lit by
-     five accents. Status colours keep their meaning (cyan matched, lime
-     explained, yellow needs review, red break) so a break is never mistaken
-     for decoration; magenta, orange and violet are chrome only. Token names
-     are kept so every data view restyles from this block alone. */
-  --paper: 13 13 26;        /* #0D0D1A the void                    */
-  --sheet: 33 18 66;        /* #211242 card surface (over --muted) */
-  --rule: 123 47 255;       /* #7B2FFF default border              */
-  --ink: 255 255 255;       /* #FFFFFF text                        */
-  --graphite: 207 196 235;  /* #CFC4EB secondary text, 12:1 on paper */
-  --tick: 0 245 212;        /* #00F5D4 matched                     */
-  --redink: 255 82 82;      /* #FF5252 a break                     */
-  --pencil: 255 230 0;      /* #FFE600 needs review                */
-  --settled: 134 255 94;    /* #86FF5E explained movement          */
-  --violet: 123 47 255;     /* #7B2FFF chrome only                 */
-  --magenta: 255 58 242;    /* #FF3AF2 chrome only                 */
-  --orange: 255 107 53;     /* #FF6B35 chrome only                 */
+  --forest: 31 61 43;        /* #1F3D2B the ground                          */
+  --forest-deep: 20 40 28;   /* #14281C hero and footer depth               */
+  --sand: 232 220 196;       /* #E8DCC4 cards and the light bands           */
+
+  --paper: 31 61 43;         /* page background                             */
+  --sheet: 40 74 55;         /* #284A37 a surface lifted off the ground     */
+  --card: 232 220 196;       /* what a Panel is painted with                */
+  --rule: 74 104 84;         /* #4A6854 hairlines                           */
+  --ink: 244 236 219;        /* #F4ECDB text                                */
+  --graphite: 191 203 182;   /* #BFCBB6 secondary text                      */
+
+  --tick: 111 227 208;       /* #6FE3D0 matched                             */
+  --settled: 195 224 122;    /* #C3E07A explained movement                  */
+  --pencil: 245 196 83;      /* #F5C453 needs review                        */
+  --redink: 255 154 144;     /* #FF9A90 a break                             */
+
+  --accent: 155 114 248;       /* #9B72F8 graphics on forest: the brand purple
+                                  #8B5CF6 lifted to reach 3:1 against it     */
+  --accent-strong: 124 77 234; /* #7C4DEA fills that carry white text        */
+  --accent-text: 196 181 253;  /* #C4B5FD purple as text on forest           */
+  --focus: 196 181 253;
   color-scheme: dark;
 }
+
+/* A sand surface: dark text, darker status colours, a nested paper that is
+   lighter than the card it sits on. `.surface` is a card on it; `.on-sand`
+   alone is the scope without the card (the side sheet, a light band). */
+.on-sand, .surface {
+  --paper: 245 239 224;      /* #F5EFE0 nested chips                        */
+  --sheet: 223 211 184;      /* #DFD3B8 nested wells                        */
+  --rule: 191 174 136;       /* #BFAE88                                     */
+  --ink: 27 46 33;           /* #1B2E21                                     */
+  --graphite: 74 90 76;      /* #4A5A4C                                     */
+  --tick: 11 100 90;         /* #0B645A                                     */
+  --settled: 54 94 10;       /* #365E0A                                     */
+  --pencil: 122 79 0;        /* #7A4F00                                     */
+  --redink: 168 33 26;       /* #A8211A                                     */
+  --accent: 124 77 234;      /* #7C4DEA                                     */
+  --accent-text: 96 50 196;  /* #6032C4                                     */
+  --focus: 91 47 201;
+  color-scheme: light;
+  color: rgb(var(--ink));
+}
+/* A full-width light band: sand ground, cream cards. */
+.tone-sand {
+  --card: 245 239 224;
+  background-color: rgb(var(--sand));
+}
+
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
   body {
     @apply bg-paper text-ink font-sans antialiased;
     font-feature-settings: "tnum" 1, "lnum" 1;
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
-  h1, h2, h3 { @apply font-serif text-ink; font-feature-settings: "kern" 1; letter-spacing: -0.025em; }
-  ::selection { background: rgb(var(--magenta) / 0.45); }
-  /* Double ring plus a dashed outline: the focus mark never relies on colour
-     alone and is 8px thick including the offset. */
-  :focus-visible {
-    outline: 3px dashed rgb(var(--pencil)); outline-offset: 3px; border-radius: 6px;
-    box-shadow: 0 0 0 6px rgb(var(--magenta) / 0.55);
-  }
+  h1, h2, h3, h4 { @apply font-serif text-ink; font-weight: 500; font-feature-settings: "kern" 1; letter-spacing: -0.02em; }
+  ::selection { background: rgb(var(--accent) / 0.4); }
+  :focus-visible { outline: 2px solid rgb(var(--focus)); outline-offset: 3px; border-radius: 6px; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
@@ -44,47 +80,29 @@
 }
 
 @layer components {
-  /* Faint horizontal rules, the way a ledger page is printed. */
-  .ruled {
-    background-image: repeating-linear-gradient(
-      to bottom, transparent 0, transparent 31px, rgb(var(--rule) / 0.55) 31px, rgb(var(--rule) / 0.55) 32px);
-  }
+  /* A card: painted with --card, which is sand on forest and cream on a sand
+     band, so a card is always a step away from what it sits on. */
+  .surface { @apply rounded-lg border border-rule bg-card shadow-card; }
+
   /* The accountant's totals line: a single rule above, a double rule below. */
-  .totals { border-top: 1px solid rgb(var(--ink) / 0.8); border-bottom: 3px double rgb(var(--ink) / 0.8); }
-  /* Animated Shiny Text (Magic UI): a highlight sweeping across the glyphs. */
-  .shiny-text {
-    background: linear-gradient(110deg, rgb(var(--graphite)) 35%, rgb(var(--pencil)) 50%, rgb(var(--graphite)) 65%);
-    background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
-    animation: sweep 3.5s linear infinite;
-  }
-  /* Animated Gradient Text (Magic UI), for the headline's second sentence. */
-  .gradient-text {
-    background: linear-gradient(90deg, rgb(var(--tick)), rgb(var(--violet)), rgb(var(--tick)));
-    background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
-    animation: sweep 7s linear infinite;
-  }
-  /* Shimmer Button (Magic UI): a band of light crossing the button. */
-  .shimmer { position: relative; overflow: hidden; isolation: isolate; }
-  .shimmer::after {
-    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: linear-gradient(110deg, transparent 35%, rgb(var(--paper) / 0.35) 50%, transparent 65%);
-    background-size: 250% 100%; animation: sweep 2.8s linear infinite;
-  }
-  @keyframes sweep { from { background-position: 125% 0; } to { background-position: -125% 0; } }
-  @media (prefers-reduced-motion: reduce) {
-    .shiny-text, .gradient-text, .shimmer::after { animation: none; }
-  }
-  /* Magic Card (Magic UI): a soft spotlight that follows the pointer. The
-     position comes from --mx/--my, set by components/ui/panel.tsx. */
-  .spotlight { position: relative; }
-  .spotlight::before {
-    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
-    background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 0%), rgb(var(--magenta) / 0.22), transparent 65%);
-    transition: opacity 0.3s;
-  }
-  .spotlight:hover::before { opacity: 1; }
+  .totals { border-top: 1px solid rgb(var(--ink) / 0.7); border-bottom: 3px double rgb(var(--ink) / 0.7); }
   .num { font-variant-numeric: tabular-nums lining-nums; }
   .scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  /* The hero: forest deepening towards the foot, one cool light at the top
+     right where the purple sits, one warm green low on the left. The grain
+     is a fixed noise tile at low strength, only there so a large flat colour
+     does not band. */
+  .hero-ground {
+    background:
+      radial-gradient(56rem 34rem at 88% -8%, rgb(var(--accent) / 0.26), transparent 62%),
+      radial-gradient(48rem 30rem at -6% 108%, rgb(96 150 112 / 0.28), transparent 62%),
+      linear-gradient(180deg, rgb(var(--forest-deep)), rgb(var(--forest)) 78%);
+  }
+  .grain {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    opacity: 0.07; mix-blend-mode: overlay;
+  }
 
   /* Scroll reveal (components/ui/blur-fade.tsx). Hidden only when a script
      has marked the page (html.js) and the reader allows motion, so the
@@ -98,114 +116,11 @@
     html.js .blur-fade[data-shown] { animation: blur-in 0.7s ease-out; }
   }
   @keyframes blur-in { from { filter: blur(6px); } to { filter: blur(0); } }
-}
 
-/* ---- Maximalism system -------------------------------------------------
-   Patterns, stacked shadows, text shadows and motion. Accent index 0..4
-   is set per element through the `data-accent` attribute, so rotating the
-   five colours is `index % 5` in the component and nothing else. */
-@layer components {
-  [data-accent="0"] { --a: var(--magenta); --b: var(--pencil); --on: var(--paper); }
-  [data-accent="1"] { --a: var(--tick);    --b: var(--orange); --on: var(--paper); }
-  [data-accent="2"] { --a: var(--pencil);  --b: var(--magenta); --on: var(--paper); }
-  [data-accent="3"] { --a: var(--orange);  --b: var(--tick); --on: var(--paper); }
-  [data-accent="4"] { --a: var(--violet);  --b: var(--pencil); --on: var(--ink); }
-
-  /* Patterns: pseudo-element layers, never content. */
-  .pattern-dots   { background-image: radial-gradient(circle, rgb(var(--a, var(--magenta)) / 0.55) 1.5px, transparent 1.5px); background-size: 26px 26px; }
-  .pattern-stripes { background-image: repeating-linear-gradient(45deg, transparent 0 12px, rgb(var(--b, var(--pencil)) / 0.08) 12px 24px); }
-  .pattern-checker { background-image: conic-gradient(from 90deg at 1px 1px, transparent 90deg, rgb(var(--tick) / 0.12) 0); background-size: 44px 44px; }
-  .pattern-mesh {
-    background:
-      radial-gradient(ellipse at 18% 28%, rgb(var(--magenta) / 0.16) 0%, transparent 50%),
-      radial-gradient(ellipse at 82% 72%, rgb(var(--tick) / 0.14) 0%, transparent 50%),
-      radial-gradient(ellipse at 50% 50%, rgb(var(--violet) / 0.14) 0%, transparent 60%);
-  }
-  .pattern-layer { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
-
-  /* Fixed global patterns under everything. */
-  body::before, body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; }
-  body::before { background-image: radial-gradient(circle, rgb(var(--magenta) / 0.22) 1px, transparent 1px); background-size: 28px 28px; }
-  body::after  { background-image: repeating-linear-gradient(45deg, transparent 0 14px, rgb(var(--pencil) / 0.035) 14px 28px); }
-  #root { position: relative; z-index: 1; }
-
-  /* Stacked hard shadows, each layer double the offset, plus a glow. */
-  .shadow-hard    { box-shadow: 8px 8px 0 rgb(var(--b, var(--pencil))), 16px 16px 0 rgb(var(--a, var(--magenta))); }
-  .shadow-hard-sm { box-shadow: 4px 4px 0 rgb(var(--b, var(--pencil))), 8px 8px 0 rgb(var(--a, var(--magenta))); }
-  .shadow-hard-lg { box-shadow: 0 0 30px rgb(var(--a, var(--magenta)) / 0.6), 12px 12px 0 rgb(var(--tick)), 24px 24px 0 rgb(var(--a, var(--magenta))), 36px 36px 0 rgb(var(--pencil)); }
-  .glow { box-shadow: 0 0 20px rgb(var(--magenta) / 0.5), 0 0 40px rgb(var(--tick) / 0.3); }
-
-  /* Headline text shadows, offsets rising 2px at a time. */
-  .ts-1 { text-shadow: 2px 2px 0 rgb(var(--violet)); }
-  .ts-2 { text-shadow: 2px 2px 0 rgb(var(--violet)), 4px 4px 0 rgb(var(--magenta)); }
-  .ts-3 { text-shadow: 2px 2px 0 rgb(var(--violet)), 4px 4px 0 rgb(var(--magenta)), 6px 6px 0 rgb(var(--tick)); }
-  .ts-mega { text-shadow: 4px 4px 0 rgb(var(--violet)), 8px 8px 0 rgb(var(--magenta)), 12px 12px 0 rgb(var(--tick)); }
-  /* Gradient text cannot carry a text-shadow (it would show through the clip),
-     so a drop-shadow filter on the element does the same job. */
-  .gradient-text { text-shadow: none; filter: drop-shadow(3px 3px 0 rgb(var(--violet))); }
-
-  /* The maximalist card: thick clashing border, stacked shadow, tilt. */
-  .card-max {
-    background-color: rgb(var(--sheet) / 0.82); backdrop-filter: blur(4px);
-    border: 4px solid rgb(var(--a, var(--magenta)));
-    border-radius: 1.5rem;
-    transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
-  }
-  .card-max.dashed { border-style: dashed; }
-  .card-max.double { border-style: double; border-width: 6px; }
-  .card-hover:hover { transform: translate(-4px, -4px) rotate(var(--tilt-hover, 1deg)) scale(1.01); box-shadow: 12px 12px 0 rgb(var(--b, var(--pencil))), 24px 24px 0 rgb(var(--a, var(--magenta))), 36px 36px 0 rgb(var(--tick)); }
-
-  /* Pill buttons. */
-  .btn-max {
-    border: 4px solid rgb(var(--pencil)); border-radius: 9999px;
-    font-weight: 900; text-transform: uppercase; letter-spacing: 0.12em;
-    transition: transform 0.25s cubic-bezier(0.68, -0.55, 0.265, 1.55), box-shadow 0.25s, background-position 0.4s;
-  }
-  .btn-primary {
-    background: linear-gradient(90deg, rgb(var(--magenta)), rgb(var(--violet)), rgb(var(--tick)));
-    background-size: 200% 100%; color: #fff;
-    text-shadow: 1px 1px 0 rgb(var(--paper));
-    box-shadow: 0 0 24px rgb(var(--magenta) / 0.6), 6px 6px 0 rgb(var(--orange));
-  }
-  .btn-primary:hover:not(:disabled) { transform: scale(1.08); background-position: 100% 0; box-shadow: 0 0 36px rgb(var(--magenta) / 0.8), 8px 8px 0 rgb(var(--orange)); }
-  .btn-primary:active:not(:disabled) { transform: scale(0.95); box-shadow: 0 0 12px rgb(var(--magenta) / 0.5); }
-  .btn-secondary { background: transparent; border-style: dashed; border-color: rgb(var(--tick)); color: rgb(var(--ink)); }
-  .btn-secondary:hover:not(:disabled) { background: rgb(var(--tick)); border-style: solid; color: rgb(var(--paper)); transform: scale(1.05); text-shadow: none; }
-  .btn-ghost { text-decoration: underline wavy rgb(var(--magenta)) 2px; text-underline-offset: 6px; border-radius: 9999px; }
-  .btn-ghost:hover:not(:disabled) { background: rgb(var(--magenta) / 0.18); transform: scale(1.05); }
-
-  /* Decorative shapes and oversized type. All aria-hidden in markup. */
-  .shape { position: absolute; z-index: 1; pointer-events: none; will-change: transform; }
-  .bg-word {
-    position: absolute; z-index: 0; pointer-events: none; user-select: none; white-space: nowrap;
-    font-weight: 900; line-height: 0.8; letter-spacing: -0.04em;
-    font-size: clamp(8rem, 24vw, 20rem); color: rgb(var(--a, var(--magenta)) / 0.10);
-    -webkit-text-stroke: 2px rgb(var(--a, var(--magenta)) / 0.35);
-  }
-  .marquee { display: flex; width: max-content; animation: marquee 38s linear infinite; }
-
-  .animate-float { animation: float 6s ease-in-out infinite; }
-  .animate-float-reverse { animation: float-reverse 5s ease-in-out infinite; }
-  .animate-wiggle { animation: wiggle 1s ease-in-out infinite; }
-  .animate-bounce-subtle { animation: bounce-subtle 2s ease-in-out infinite; }
-  .animate-spin-slow { animation: spin-slow 20s linear infinite; }
-  .animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
-
-  @keyframes float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-20px) rotate(5deg); } }
-  @keyframes float-reverse { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(20px) rotate(-5deg); } }
-  @keyframes wiggle { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
-  @keyframes bounce-subtle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-  @keyframes spin-slow { to { transform: rotate(360deg); } }
-  @keyframes pulse-glow {
-    0%, 100% { box-shadow: 0 0 20px rgb(var(--magenta) / 0.5); }
-    50% { box-shadow: 0 0 40px rgb(var(--magenta) / 0.8), 0 0 60px rgb(var(--tick) / 0.5); }
-  }
-  @keyframes marquee { to { transform: translateX(-50%); } }
-
-  /* Continuous motion stops for readers who ask; styles stay. */
-  @media (prefers-reduced-motion: reduce) {
-    .animate-float, .animate-float-reverse, .animate-wiggle, .animate-bounce-subtle,
-    .animate-spin-slow, .animate-pulse-glow, .marquee { animation: none; }
-    .card-hover:hover, .btn-primary:hover:not(:disabled) { transform: none; }
-  }
+  /* The ring gauge's arc (ui/gauge.tsx). The arc is drawn
+     at its final length in the markup, so the prerendered page and a reader
+     with scripts off see the true figure; the fill-in is a CSS-only flourish
+     that the reduced-motion rule below switches off. */
+  .arc-fill { animation: arc-fill 1.1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  @keyframes arc-fill { from { stroke-dashoffset: 100; } }
 }
